@@ -270,6 +270,7 @@ private fun HomeCategoriesPage(vm: AppViewModel, onBack: () -> Unit) {
                 list.forEachIndexed { i, (kind, shown) ->
                     val (icon, accent) = when (kind) {
                         com.chethan616.clearpdf.ui.home.DeskFilter.Notes -> LucideIcons.PenLine to Candy.Tangerine
+                        com.chethan616.clearpdf.ui.home.DeskFilter.Folders -> LucideIcons.FolderOpen to Candy.Lime
                         com.chethan616.clearpdf.ui.home.DeskFilter.Todo -> LucideIcons.ListChecks to Candy.Mint
                         com.chethan616.clearpdf.ui.home.DeskFilter.Pdfs -> LucideIcons.FileText to Candy.Tomato
                         com.chethan616.clearpdf.ui.home.DeskFilter.Images -> LucideIcons.Images to Candy.Sky
