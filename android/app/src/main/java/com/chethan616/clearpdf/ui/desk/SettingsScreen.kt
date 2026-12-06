@@ -174,6 +174,13 @@ private fun SettingsRoot(vm: AppViewModel, openHomeCategories: () -> Unit, openL
             Panel {
                 ThemePicker(vm.theme) { vm.setThemeChoice(it) }
                 AppearancePicker(vm.cleanAppearance, vm::updateCleanAppearance)
+                ToggleRow(
+                    LucideIcons.Type, Candy.Grape, stringResource(R.string.settings_system_font),
+                    stringResource(R.string.settings_system_font_body), com.chethan616.clearpdf.ui.theme.AppFont.system,
+                ) { enabled ->
+                    com.chethan616.clearpdf.ui.theme.AppFont.system = enabled
+                    context.getSharedPreferences("app", 0).edit().putBoolean("systemFont", enabled).apply()
+                }
                 // the To-do tile: the quick to-do panel over any screen, without the launcher's flash
                 if (com.chethan616.clearpdf.todo.QuickTodoTile.canAsk) SettingRow(
                     LucideIcons.ListChecks, Candy.Mint, stringResource(R.string.quick_todo_add_tile),

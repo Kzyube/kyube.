@@ -20,6 +20,7 @@ class KyubeApplication : Application() {
         super.onCreate()
         CrashReport.install(this)
         initText(this)
+        com.chethan616.clearpdf.ui.theme.AppFont.load(this)
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)
