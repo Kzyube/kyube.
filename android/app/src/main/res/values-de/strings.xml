@@ -1860,4 +1860,21 @@
     <string name="pdf_tab_requires_pdf">Wähle eine PDF-Datei aus.</string>
     <string name="settings_reduce_transparency">Transparenz reduzieren</string>
     <string name="settings_reduce_transparency_detail">Glas und schwebende Leisten werden deckend, nichts scheint durch</string>
+    <string name="code_title">QR- und Barcodes</string>
+    <string name="code_about">Codes erstellen, gestalten und scannen</string>
+    <string name="code_scan">QR- oder Barcode scannen</string>
+    <string name="code_result">Scanergebnis</string>
+    <string name="code_keep">Im Verlauf speichern</string>
+    <string name="code_skip">Nicht speichern</string>
+    <string name="code_history">Verlauf</string>
+    <string name="code_empty">Keine gespeicherten Scans</string>
+    <string name="code_content">Text, Link oder Codewert</string>
+    <string name="code_logo">Logo wählen</string>
+    <string name="code_saved">Kopie gespeichert</string>
+    <string name="code_invalid">Code nicht lesbar. Inhalt prüfen, Größe erhöhen oder Logo entfernen. EAN-13 benötigt 13 Ziffern mit gültiger Prüfziffer.</string>
+    <string name="code_png">PNG speichern</string>
+    <string name="code_pdf_hint">Der Code wird in einer PDF-Kopie in der Seitenmitte eingefügt.</string>
+    <string name="code_pdf">In PDF einfügen</string>
+    <string name="code_ink">Strichfarbe</string>
+    <string name="code_paper">Hintergrund</string>
 </resources>

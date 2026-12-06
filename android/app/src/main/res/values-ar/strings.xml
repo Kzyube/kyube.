@@ -1530,4 +1530,21 @@
     <string name="pdf_tab_requires_pdf">اختر ملف PDF.</string>
     <string name="settings_reduce_transparency">تقليل الشفافية</string>
     <string name="settings_reduce_transparency_detail">يصبح الزجاج والأشرطة العائمة معتمًا، لا يظهر شيء من خلفها</string>
+    <string name="code_title">رموز QR والباركود</string>
+    <string name="code_about">إنشاء الرموز وتخصيصها ومسحها</string>
+    <string name="code_scan">مسح رمز QR أو باركود</string>
+    <string name="code_result">نتيجة المسح</string>
+    <string name="code_keep">حفظ في السجل</string>
+    <string name="code_skip">عدم الحفظ</string>
+    <string name="code_history">السجل</string>
+    <string name="code_empty">لا توجد رموز محفوظة</string>
+    <string name="code_content">نص أو رابط أو قيمة الرمز</string>
+    <string name="code_logo">اختيار شعار</string>
+    <string name="code_saved">تم حفظ النسخة</string>
+    <string name="code_invalid">تعذرت قراءة الرمز. تحقق من المحتوى أو زِد الحجم أو أزل الشعار. يتطلب EAN-13 ثلاثة عشر رقماً مع رقم تحقق صحيح.</string>
+    <string name="code_png">حفظ بصيغة PNG</string>
+    <string name="code_pdf_hint">يوضع الرمز في وسط هذه الصفحة في نسخة جديدة من ملف PDF.</string>
+    <string name="code_pdf">إدراج في PDF</string>
+    <string name="code_ink">الحبر</string>
+    <string name="code_paper">الخلفية</string>
 </resources>

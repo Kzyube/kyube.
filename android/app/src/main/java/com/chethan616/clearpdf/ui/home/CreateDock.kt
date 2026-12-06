@@ -1,16 +1,7 @@
 package com.chethan616.clearpdf.ui.home
 
-import android.content.Intent
-import android.net.Uri
-import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.runtime.saveable.rememberSaveable
-import com.chethan616.clearpdf.ui.glass.GlassPill
-import com.chethan616.clearpdf.ui.glass.GlassDialog
-import com.journeyapps.barcodescanner.ScanContract
-import com.journeyapps.barcodescanner.ScanOptions
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.RepeatMode
@@ -259,35 +250,8 @@ fun BoxScope.CreateDock(
         )
     }
     // composed while the scrim is still fading, so the items can fold back into the +
-    var qrResult by rememberSaveable { mutableStateOf<String?>(null) }
-    val scanner = rememberLauncherForActivityResult(ScanContract()) { result -> qrResult = result.contents }
-    val prompt = stringResource(R.string.qr_scan_prompt)
-    val launchQr = {
-        scanner.launch(ScanOptions().setDesiredBarcodeFormats(ScanOptions.QR_CODE)
-            .setPrompt(prompt).setBeepEnabled(false).setOrientationLocked(false))
-    }
-    if (fanShown) Fan(vm, desk, desk.fanOpen, onBrowse, launchQr)
-    qrResult?.let { result ->
-        val clipboard = androidx.compose.ui.platform.LocalClipboardManager.current
-        GlassDialog(
-            onDismiss = { qrResult = null }, title = stringResource(R.string.qr_scanner),
-            confirm = stringResource(R.string.viewer_copy_text),
-            onConfirm = { clipboard.setText(androidx.compose.ui.text.AnnotatedString(result)); qrResult = null },
-            dismiss = stringResource(R.string.common_done),
-        ) {
-            SelectionContainer {
-                Text(result, color = c.ink, style = ClearType.Body)
-            }
-            remember(result) { scannedWebLink(result) }?.let { address ->
-                Spacer(Modifier.height(12.dp))
-                GlassPill(onClick = {
-                    vm.intents.trySend(Intent(Intent.ACTION_VIEW, Uri.parse(address).normalizeScheme()))
-                }) {
-                    Text(stringResource(R.string.sheet_open_link), color = c.ink, style = ClearType.BodyStrong)
-                }
-            }
-        }
-    }
+    val scanQr = com.chethan616.clearpdf.ui.rememberCodeScanner(qrOnly = true)
+    if (fanShown) Fan(vm, desk, desk.fanOpen, onBrowse, scanQr)
 
     // the recorder stays drawn while the capsule shrinks back
     val rec = desk.recorder
@@ -332,7 +296,7 @@ fun BoxScope.CreateDock(
                             desk.fanOpen = false
                             when (shortcut) {
                                 HomeShortcut.Voice -> if (desk.recorder == null) desk.startRecording(vm)
-                                HomeShortcut.ScanQr -> launchQr()
+                                HomeShortcut.ScanQr -> scanQr()
                                 HomeShortcut.NewNote -> vm.newNote(NoteKind.Text)
                                 HomeShortcut.None -> Unit
                             }

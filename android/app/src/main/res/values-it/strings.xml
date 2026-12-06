@@ -1851,4 +1851,21 @@
     <string name="pdf_tab_requires_pdf">Scegli un file PDF.</string>
     <string name="settings_reduce_transparency">Riduci trasparenza</string>
     <string name="settings_reduce_transparency_detail">Vetro e barre mobili diventano opachi, non traspare nulla</string>
+    <string name="code_title">QR e codici a barre</string>
+    <string name="code_about">Crea, personalizza e scansiona codici</string>
+    <string name="code_scan">Scansiona QR o codice a barre</string>
+    <string name="code_result">Risultato</string>
+    <string name="code_keep">Salva nella cronologia</string>
+    <string name="code_skip">Non salvare</string>
+    <string name="code_history">Cronologia</string>
+    <string name="code_empty">Nessuna scansione salvata</string>
+    <string name="code_content">Testo, link o valore</string>
+    <string name="code_logo">Scegli logo</string>
+    <string name="code_saved">Copia salvata</string>
+    <string name="code_invalid">Codice illeggibile. Controlla i dati, aumenta la dimensione o rimuovi il logo. EAN-13 richiede 13 cifre con cifra di controllo valida.</string>
+    <string name="code_png">Salva PNG</string>
+    <string name="code_pdf_hint">Il codice sarà centrato sulla pagina in una copia del PDF.</string>
+    <string name="code_pdf">Inserisci nel PDF</string>
+    <string name="code_ink">Inchiostro</string>
+    <string name="code_paper">Sfondo</string>
 </resources>

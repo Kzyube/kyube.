@@ -2753,6 +2753,40 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
 
     private fun tempFile(ext: String) = File(getApplication<Application>().cacheDir, "out-${System.nanoTime()}.$ext")
 
+    /** Stamp a private copy. The source is never opened for writing. */
+    suspend fun codePdf(source: Uri, pageNumber: Int, image: android.graphics.Bitmap): File = withContext(Dispatchers.IO) {
+        val eng = requireNotNull(engine)
+        val input = tempFile("pdf")
+        val stamp = tempFile("png")
+        val output = tempFile("pdf")
+        try {
+            requireNotNull(getApplication<Application>().contentResolver.openInputStream(source)).use { stream ->
+                input.outputStream().use { stream.copyTo(it) }
+            }
+            stamp.outputStream().use { check(image.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it)) }
+            val info = eng.command { open(input.absolutePath, null) }
+            try {
+                val page = info.pages.getOrNull(pageNumber - 1) ?: error(text(R.string.viewer_enter_page_number))
+                val w = minOf(page.width * 0.45, page.height * 0.45 * image.width / image.height)
+                val h = w * image.height / image.width
+                val x = (page.width - w) / 2
+                val y = (page.height - h) / 2
+                eng.tool("page_add_image", mapOf("doc" to info.id, "page" to pageNumber, "path" to stamp.absolutePath,
+                    "rect" to listOf(x, y, x + w, y + h)))
+                eng.tool("doc_save", mapOf("doc" to info.id, "path" to output.absolutePath, "full" to true))
+            } finally {
+                eng.command { close(info.id, true) }
+            }
+            output
+        } catch (e: Exception) {
+            output.delete()
+            throw e
+        } finally {
+            input.delete()
+            stamp.delete()
+        }
+    }
+
     /** Compress PDF at [level] (0 high, 1 medium, 2 low compression). */
     fun compress(doc: OpenDocument, level: Int) = job(text(R.string.msg_busy_compressing)) { eng ->
         val (ppi, above, quality) = when (level) {

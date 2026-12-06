@@ -1446,4 +1446,21 @@
     <string name="pdf_tab_requires_pdf">Escolha um ficheiro PDF.</string>
     <string name="settings_reduce_transparency">Reduzir transparência</string>
     <string name="settings_reduce_transparency_detail">O vidro e as barras flutuantes ficam opacos, nada transparece</string>
+    <string name="code_title">QR e códigos de barras</string>
+    <string name="code_about">Crie, personalize e leia códigos</string>
+    <string name="code_scan">Ler QR ou código de barras</string>
+    <string name="code_result">Resultado</string>
+    <string name="code_keep">Guardar no histórico</string>
+    <string name="code_skip">Não guardar</string>
+    <string name="code_history">Histórico</string>
+    <string name="code_empty">Sem leituras guardadas</string>
+    <string name="code_content">Texto, ligação ou valor</string>
+    <string name="code_logo">Escolher logótipo</string>
+    <string name="code_saved">Cópia guardada</string>
+    <string name="code_invalid">Código ilegível. Verifique os dados, aumente o tamanho ou remova o logótipo. EAN-13 exige 13 algarismos com dígito de controlo válido.</string>
+    <string name="code_png">Guardar PNG</string>
+    <string name="code_pdf_hint">O código ficará no centro desta página numa cópia do PDF.</string>
+    <string name="code_pdf">Inserir no PDF</string>
+    <string name="code_ink">Tinta</string>
+    <string name="code_paper">Fundo</string>
 </resources>

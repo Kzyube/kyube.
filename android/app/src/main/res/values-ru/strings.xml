@@ -1488,4 +1488,21 @@
     <string name="pdf_tab_requires_pdf">Выберите файл PDF.</string>
     <string name="settings_reduce_transparency">Уменьшить прозрачность</string>
     <string name="settings_reduce_transparency_detail">Стекло и плавающие панели становятся непрозрачными, ничего не просвечивает</string>
+    <string name="code_title">QR и штрихкоды</string>
+    <string name="code_about">Создание, оформление и сканирование кодов</string>
+    <string name="code_scan">Сканировать QR или штрихкод</string>
+    <string name="code_result">Результат</string>
+    <string name="code_keep">Сохранить в историю</string>
+    <string name="code_skip">Не сохранять</string>
+    <string name="code_history">История</string>
+    <string name="code_empty">Нет сохранённых кодов</string>
+    <string name="code_content">Текст, ссылка или значение</string>
+    <string name="code_logo">Выбрать логотип</string>
+    <string name="code_saved">Копия сохранена</string>
+    <string name="code_invalid">Код не читается. Проверьте данные, увеличьте размер или удалите логотип. EAN-13 требует 13 цифр с верной контрольной цифрой.</string>
+    <string name="code_png">Сохранить PNG</string>
+    <string name="code_pdf_hint">Код появится в центре этой страницы в копии PDF.</string>
+    <string name="code_pdf">Вставить в PDF</string>
+    <string name="code_ink">Штрихи</string>
+    <string name="code_paper">Фон</string>
 </resources>
