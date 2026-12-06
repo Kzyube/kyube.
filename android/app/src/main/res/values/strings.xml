@@ -1901,4 +1901,21 @@
     <string name="pdf_tab_requires_pdf">Choose a PDF file.</string>
     <string name="settings_reduce_transparency">Reduce transparency</string>
     <string name="settings_reduce_transparency_detail">Glass and floating bars go solid, nothing shows through</string>
+    <string name="code_title">QR &amp; barcodes</string>
+    <string name="code_about">Create, style and scan codes</string>
+    <string name="code_scan">Scan a QR code or barcode</string>
+    <string name="code_result">Scan result</string>
+    <string name="code_keep">Save to history</string>
+    <string name="code_skip">Don’t save</string>
+    <string name="code_history">History</string>
+    <string name="code_empty">No saved scans</string>
+    <string name="code_content">Text, link or code value</string>
+    <string name="code_logo">Choose logo</string>
+    <string name="code_saved">Copy saved</string>
+    <string name="code_invalid">Could not verify this code. Check the content, try a larger size or remove the logo. EAN-13 needs 13 digits with a valid check digit.</string>
+    <string name="code_png">Save PNG</string>
+    <string name="code_pdf_hint">The code is placed in the center of this page in a new PDF copy.</string>
+    <string name="code_pdf">Insert into PDF</string>
+    <string name="code_ink">Ink</string>
+    <string name="code_paper">Background</string>
 </resources>

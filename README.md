@@ -2,7 +2,7 @@
 
 # kyube. for Android
 
-kyube. is an enhanced version of [Artefact](https://github.com/Chethan616/Artefact) for reading PDFs, marking up documents, and keeping notes on your phone. Open a class handout, underline the part you need for Friday, and jot down a question while it’s fresh. It all works offline.
+kyube. builds on [Artefact](https://github.com/Chethan616/Artefact) for the work that happens *after* you open a PDF. Turn the lines you highlighted into study notes, sign a form with a typed signature, or put a QR code on a handout before you send it to print. You can do all three offline.
 
 **Clean mode** keeps lists, cards, and settings solid and easy to read. Prefer a little more glass? Choose **Liquid Glass** in Settings. Either appearance works with a light theme, a dark theme, or your phone’s system setting.
 
@@ -14,12 +14,15 @@ kyube. is an enhanced version of [Artefact](https://github.com/Chethan616/Artefa
 | :---: | :---: | :---: |
 | <img src="docs/media/04-pdf-viewer.png" width="210" alt="A PDF page with the annotation toolbar along the bottom"> | <img src="docs/media/05-tools.png" width="210" alt="Tools for scanning, signing, and combining documents"> | <img src="docs/media/02-shopping-list.png" width="210" alt="A shopping list with two items checked off"> |
 
-## Things to try
+## Why choose Kyube?
 
-- **Take just the pages you need.** Open a long PDF, pick the pages for this week’s reading, and extract them into a smaller file to share.
-- **Turn a paper form into a PDF.** Scan it with the camera, straighten the crop, fill in the details, and add your signature.
-- **Check an attachment without losing your place.** Quick Preview opens a document over the app that sent it. Close the preview to go back to your conversation. [How Quick Preview works](docs/quick-preview.md)
-- **Keep a rough draft on your desk.** Start with a voice memo or a checklist. When you need a document, you can edit a Word paragraph or update a spreadsheet from the same app.
+**For reading papers:** Keep two PDFs open and switch between them with the numbered button. Each keeps its page, zoom, and edits. When you finish reading, export highlights and underlines by page as plain text or Markdown. Include your margin notes when you want the context. If a diagram says it better, copy the page as an image.
+
+**For forms and paperwork:** Scan a paper form, straighten the crop, then draw your signature or type it in one of three styles. Split a long PDF into smaller files or extract just the pages someone needs. For scanned Serbian documents, import the Cyrillic or Latin model and make the text searchable offline. [Serbian OCR guide](docs/serbian-ocr.md)
+
+**For handouts and inventory labels:** Open **Tools → QR & barcodes**. Make a QR code for a link or text, a Code 128 inventory label, or an EAN-13 product barcode. Choose colors and a size, then add a logo if you like. Kyube decodes the finished artwork and checks it against your input before offering the export. Save it as a PNG, or place it in the center of a page in a new PDF copy.
+
+**For everyday use:** Put Folders immediately after All in your Home categories, or put Scan QR beside the create button. After a scan, choose whether to keep the result in local history. You can also open a scanned web link or copy the text straight from the result.
 
 Your files are processed on your device. Kyube has no Android internet permission. When you share a finished document, you choose which app receives it.
 

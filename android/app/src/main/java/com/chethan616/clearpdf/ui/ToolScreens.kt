@@ -556,6 +556,7 @@ fun ToolScreenHost(vm: AppViewModel, screen: ToolScreen) {
         is ToolScreen.Crop -> CropScreen(vm, screen.doc)
         is ToolScreen.Export -> ExportScreen(vm, screen.doc)
         is ToolScreen.Split -> SplitScreen(vm, screen.doc)
+        ToolScreen.Codes -> GlassToolBackground { CodeToolkit(vm) }
         ToolScreen.Scan -> ScanScreen(vm)
         ToolScreen.Create -> CreateSourcesScreen(vm)
     }

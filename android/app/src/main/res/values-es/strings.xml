@@ -1869,4 +1869,21 @@
     <string name="pdf_tab_requires_pdf">Elige un archivo PDF.</string>
     <string name="settings_reduce_transparency">Reducir transparencia</string>
     <string name="settings_reduce_transparency_detail">El vidrio y las barras flotantes se vuelven opacos, no se ve nada detrás</string>
+    <string name="code_title">QR y códigos de barras</string>
+    <string name="code_about">Crea, personaliza y escanea códigos</string>
+    <string name="code_scan">Escanear QR o código de barras</string>
+    <string name="code_result">Resultado</string>
+    <string name="code_keep">Guardar en historial</string>
+    <string name="code_skip">No guardar</string>
+    <string name="code_history">Historial</string>
+    <string name="code_empty">No hay escaneos guardados</string>
+    <string name="code_content">Texto, enlace o valor</string>
+    <string name="code_logo">Elegir logo</string>
+    <string name="code_saved">Copia guardada</string>
+    <string name="code_invalid">Código ilegible. Revisa el contenido, aumenta el tamaño o quita el logo. EAN-13 requiere 13 dígitos y un dígito de control válido.</string>
+    <string name="code_png">Guardar PNG</string>
+    <string name="code_pdf_hint">El código se centrará en esta página de una copia del PDF.</string>
+    <string name="code_pdf">Insertar en PDF</string>
+    <string name="code_ink">Tinta</string>
+    <string name="code_paper">Fondo</string>
 </resources>
