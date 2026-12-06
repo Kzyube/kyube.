@@ -1767,6 +1767,8 @@
     <string name="msg_page_moved">第 %1$d 页已移至第 %2$d 页</string>
     <string name="common_move">移动</string>
     <string name="confirm_move_title">将第 %1$d 页移到第 %2$d 位？</string>
+    <string name="fill_pen_ink">仿钢笔笔迹</string>
+    <string name="fill_tab_photo">拍照</string>
     <string name="viewer_open_another">打开其他文件</string>
     <string name="quick_todo_add_tile">快捷设置中的待办图块</string>
     <string name="quick_todo_tile_added">已添加待办图块。下拉即可在任意界面上打开你的清单</string>
