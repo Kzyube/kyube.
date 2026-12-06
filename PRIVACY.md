@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Effective date:** November 7, 2026
+**Effective date:** December 6, 2026
 
 **Developer:** Chethan ("we", "us", "our") — contact: chethankrishna2022@gmail.com
 
@@ -8,11 +8,13 @@ kyube. is a document, notes and photo app that works entirely on your phone.
 
 ## What kyube. collects
 
-Nothing. kyube. has no account system, no advertising, no analytics and no crash reporting. We do not run a server that receives your files, your notes, your recordings, your photos or anything about how you use the app.
+Nothing. kyube. has no account system, no advertising, no analytics and no automatic crash uploads. We do not run a server that receives your files, your notes, your recordings, your photos or anything about how you use the app.
+
+If the app crashes, it can save a diagnostic report in its private storage. The report includes the app version, device and Android version, memory usage and the error stack trace. The next launch offers to share it through an app you choose. Dismissing the offer sends nothing.
 
 ## Network access
 
-kyube. does not request Android's `INTERNET` permission, so it cannot reach the network. Every document (PDF, Word, Excel, PowerPoint), note, list, voice memo and photo is opened, edited and saved on your device by the app's own engine. Text recognition (OCR) runs on your device with models bundled in the app.
+kyube. does not request Android's `INTERNET` permission, so it cannot reach the network. Every document (PDF, Word, Excel, PowerPoint), note, list, voice memo and photo is opened, edited and saved on your device by the app's own engine. Text recognition (OCR) runs on your device with the bundled recognizer or a language model you import.
 
 ## Files and permissions
 

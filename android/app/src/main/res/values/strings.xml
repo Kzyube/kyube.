@@ -1871,6 +1871,8 @@
     <string name="quick_todo_new_list">New list</string>
     <string name="quick_todo_bucket_list">Bucket list</string>
     <string name="quick_todo_delete_item">Delete item</string>
+    <string name="crash_last_time">kyube. closed unexpectedly last time</string>
+    <string name="crash_share">Share report</string>
     <string name="quick_todo_add_tile">To-do tile in Quick Settings</string>
     <string name="quick_todo_tile_added">To-do tile added. Swipe down to open your list over any screen</string>
     <string name="quick_todo_tile_already">The To-do tile is already in Quick Settings</string>

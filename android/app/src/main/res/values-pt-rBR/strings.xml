@@ -1426,6 +1426,8 @@
     <string name="quick_todo_new_list">Nova lista</string>
     <string name="quick_todo_bucket_list">Lista de desejos</string>
     <string name="quick_todo_delete_item">Excluir item</string>
+    <string name="crash_last_time">O kyube. fechou inesperadamente da última vez</string>
+    <string name="crash_share">Compartilhar relatório</string>
     <string name="quick_todo_add_tile">Bloco Tarefas nas Configurações rápidas</string>
     <string name="quick_todo_tile_added">Bloco Tarefas adicionado. Deslize para baixo para abrir sua lista sobre qualquer tela</string>
     <string name="quick_todo_tile_already">O bloco Tarefas já está nas Configurações rápidas</string>

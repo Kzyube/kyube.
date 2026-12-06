@@ -1510,6 +1510,8 @@
     <string name="quick_todo_new_list">قائمة جديدة</string>
     <string name="quick_todo_bucket_list">قائمة الأمنيات</string>
     <string name="quick_todo_delete_item">حذف العنصر</string>
+    <string name="crash_last_time">أُغلق kyube. بشكل غير متوقع في المرة الماضية</string>
+    <string name="crash_share">مشاركة التقرير</string>
     <string name="quick_todo_add_tile">مربع المهام في الإعدادات السريعة</string>
     <string name="quick_todo_tile_added">أُضيف مربع المهام. اسحب للأسفل لفتح قائمتك فوق أي شاشة</string>
     <string name="quick_todo_tile_already">مربع المهام موجود بالفعل في الإعدادات السريعة</string>
