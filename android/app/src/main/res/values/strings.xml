@@ -1883,5 +1883,10 @@
     <string name="fill_style_script">Script</string>
     <string name="fill_style_classic">Classic</string>
     <string name="fill_style_modern">Modern</string>
+    <string name="export_highlights">Export highlights</string>
+    <string name="export_highlight_notes">Include attached notes</string>
+    <string name="export_highlight_md">Markdown (.md)</string>
+    <string name="export_highlight_txt">Plain text (.txt)</string>
+    <string name="export_highlights_empty">No highlighted or underlined text could be extracted.</string>
     <string name="copy_as_image">Copy as image</string>
 </resources>
