@@ -1748,6 +1748,32 @@
     <string name="files_menu_folders">Cartelle</string>
     <string name="fill_pen_ink">Inchiostro come una penna</string>
     <string name="fill_tab_photo">Foto</string>
+    <string name="msg_page_moved">Pagina %1$d spostata in %2$d</string>
+    <string name="common_move">Sposta</string>
+    <string name="common_rotate">Ruota</string>
+    <string name="confirm_move_title">Spostare la pagina %1$d nella posizione %2$d?</string>
+    <string name="confirm_rotate_page">Ruotare questa pagina?</string>
+    <string name="confirm_delete_page">Eliminare questa pagina?</string>
+    <string name="confirm_delete_text">Eliminare questo testo?</string>
+    <string name="confirm_delete_image">Eliminare questa immagine?</string>
+    <string name="confirm_crop_page">Ritagliare questa pagina?</string>
+    <string name="confirm_crop_all">Ritagliare tutte le pagine?</string>
+    <string name="msg_page_added">Pagina aggiunta</string>
+    <string name="photo_discard_title">Annullare le modifiche?</string>
+    <string name="photo_discard_body">Le modifiche a questa foto andranno perse.</string>
+    <string name="photo_keep_editing">Continua a modificare</string>
+    <plurals name="confirm_rotate_pages">
+        <item quantity="one">Ruotare %d pagina?</item>
+        <item quantity="other">Ruotare %d pagine?</item>
+    </plurals>
+    <plurals name="confirm_delete_pages">
+        <item quantity="one">Eliminare %d pagina?</item>
+        <item quantity="other">Eliminare %d pagine?</item>
+    </plurals>
+    <plurals name="msg_pages_deleted">
+        <item quantity="one">Pagina eliminata</item>
+        <item quantity="other">%d pagine eliminate</item>
+    </plurals>
     <string name="settings_home_categories">Categorie della home</string>
     <string name="settings_home_categories_body">Scegli quali chip mostra la schermata home e in che ordine. Disattivali tutti per una home più semplice, senza chip.</string>
     <string name="home_category_move_up">Sposta su</string>
