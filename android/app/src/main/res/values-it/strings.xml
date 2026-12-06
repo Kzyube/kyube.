@@ -1694,6 +1694,7 @@
         <item quantity="one">%d file salvato in Download</item>
         <item quantity="other">%d file salvati in Download</item>
     </plurals>
+    <string name="msg_not_map">Questo file non è una mappa mentale (OPML o Excalidraw).</string>
     <string name="home_category_move_up">Sposta su</string>
     <string name="home_category_move_down">Sposta giù</string>
     <string name="viewer_open_another">Apri un altro file</string>

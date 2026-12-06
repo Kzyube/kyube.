@@ -1289,6 +1289,7 @@
         <item quantity="one">%d ficheiro guardado em Transferências</item>
         <item quantity="other">%d ficheiros guardados em Transferências</item>
     </plurals>
+    <string name="msg_not_map">Este ficheiro não é um mapa mental (OPML ou Excalidraw).</string>
     <string name="home_category_move_up">Mover para cima</string>
     <string name="home_category_move_down">Mover para baixo</string>
     <string name="viewer_open_another">Abrir outro ficheiro</string>

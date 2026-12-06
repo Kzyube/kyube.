@@ -1584,6 +1584,7 @@
         <item quantity="one">%d fichier enregistré dans Téléchargements</item>
         <item quantity="other">%d fichiers enregistrés dans Téléchargements</item>
     </plurals>
+    <string name="msg_not_map">Ce fichier n\'est pas une carte mentale (OPML ou Excalidraw).</string>
     <string name="home_category_move_up">Monter</string>
     <string name="home_category_move_down">Descendre</string>
     <string name="viewer_open_another">Ouvrir un autre fichier</string>

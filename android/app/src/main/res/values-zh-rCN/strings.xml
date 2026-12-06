@@ -1747,6 +1747,7 @@
         <item quantity="one">%d 个文件已保存到下载</item>
         <item quantity="other">%d 个文件已保存到下载</item>
     </plurals>
+    <string name="msg_not_map">此文件不是思维导图（OPML 或 Excalidraw）。</string>
     <string name="app_style_glass">液态玻璃</string>
     <string name="qr_scan_prompt">将相机对准二维码</string>
     <string name="qr_scanner">二维码扫描</string>

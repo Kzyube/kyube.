@@ -1326,6 +1326,7 @@
         <item quantity="many">%d файлов сохранено в «Загрузки»</item>
         <item quantity="other">%d файлов сохранено в «Загрузки»</item>
     </plurals>
+    <string name="msg_not_map">Этот файл не является интеллект-картой (OPML или Excalidraw).</string>
     <string name="home_category_move_up">Выше</string>
     <string name="home_category_move_down">Ниже</string>
     <string name="viewer_open_another">Открыть другой файл</string>
