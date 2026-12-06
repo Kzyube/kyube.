@@ -1397,6 +1397,26 @@
     <string name="md_open_as_pages">Abrir como páginas</string>
     <string name="md_write_hint">Escreva aqui…</string>
     <string name="licences_role_markdown">Ficheiros Markdown como notas</string>
+    <string name="folder_new">Nova pasta</string>
+    <string name="folder_new_more">Nova pasta…</string>
+    <string name="folder_name_hint">Nome da pasta</string>
+    <string name="folder_move">Mover para uma pasta</string>
+    <string name="folder_add">Adicionar a uma pasta</string>
+    <string name="folder_take_out">Tirar da pasta</string>
+    <string name="folder_moved">Nota movida para %1$s</string>
+    <string name="folder_added">Ficheiro adicionado a %1$s</string>
+    <string name="folder_change_icon">Mudar ícone</string>
+    <string name="folder_icon_title">Ícone da pasta</string>
+    <string name="folder_icon_picture">Escolher uma imagem</string>
+    <string name="folder_delete">Eliminar pasta</string>
+    <string name="folder_delete_title">Eliminar esta pasta?</string>
+    <string name="folder_delete_body">O que está em %1$s volta para a secretária. Nenhuma nota ou ficheiro é eliminado.</string>
+    <string name="folder_empty_title">Ainda não há nada aqui</string>
+    <string name="folder_empty_body">Mantenha premida uma nota na secretária e escolha Mover para uma pasta, ou escolha Adicionar a uma pasta no menu de um ficheiro.</string>
+    <plurals name="folder_items">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d itens</item>
+    </plurals>
     <string name="quick_todo_add_tile">Mosaico Tarefas nas Definições rápidas</string>
     <string name="quick_todo_tile_added">Mosaico Tarefas adicionado. Deslize para baixo para abrir a sua lista sobre qualquer ecrã</string>
     <string name="quick_todo_tile_already">O mosaico Tarefas já está nas Definições rápidas</string>

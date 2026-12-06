@@ -1811,6 +1811,26 @@
     <string name="md_open_as_pages">Als Seiten öffnen</string>
     <string name="md_write_hint">Hier schreiben…</string>
     <string name="licences_role_markdown">Markdown-Dateien als Notizen</string>
+    <string name="folder_new">Neuer Ordner</string>
+    <string name="folder_new_more">Neuer Ordner…</string>
+    <string name="folder_name_hint">Ordnername</string>
+    <string name="folder_move">In Ordner verschieben</string>
+    <string name="folder_add">Zu Ordner hinzufügen</string>
+    <string name="folder_take_out">Aus dem Ordner nehmen</string>
+    <string name="folder_moved">In %1$s verschoben</string>
+    <string name="folder_added">Zu %1$s hinzugefügt</string>
+    <string name="folder_change_icon">Symbol ändern</string>
+    <string name="folder_icon_title">Ordnersymbol</string>
+    <string name="folder_icon_picture">Bild auswählen</string>
+    <string name="folder_delete">Ordner löschen</string>
+    <string name="folder_delete_title">Diesen Ordner löschen?</string>
+    <string name="folder_delete_body">Was in %1$s liegt, kommt zurück auf den Tisch. Keine Notiz und keine Datei wird gelöscht.</string>
+    <string name="folder_empty_title">Hier ist noch nichts</string>
+    <string name="folder_empty_body">Halte eine Notiz auf dem Tisch gedrückt und wähle „In Ordner verschieben“, oder wähle im Menü einer Datei „Zu Ordner hinzufügen“.</string>
+    <plurals name="folder_items">
+        <item quantity="one">%1$d Element</item>
+        <item quantity="other">%1$d Elemente</item>
+    </plurals>
     <string name="quick_todo_add_tile">To-do-Kachel in den Schnelleinstellungen</string>
     <string name="quick_todo_tile_added">To-do-Kachel hinzugefügt. Wische nach unten, um deine Liste über jedem Bildschirm zu öffnen</string>
     <string name="quick_todo_tile_already">Die To-do-Kachel ist schon in den Schnelleinstellungen</string>

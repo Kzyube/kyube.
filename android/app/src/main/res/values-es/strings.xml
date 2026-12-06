@@ -1820,6 +1820,26 @@
     <string name="md_open_as_pages">Abrir como páginas</string>
     <string name="md_write_hint">Escribe aquí…</string>
     <string name="licences_role_markdown">Archivos Markdown como notas</string>
+    <string name="folder_new">Nueva carpeta</string>
+    <string name="folder_new_more">Nueva carpeta…</string>
+    <string name="folder_name_hint">Nombre de la carpeta</string>
+    <string name="folder_move">Mover a una carpeta</string>
+    <string name="folder_add">Añadir a una carpeta</string>
+    <string name="folder_take_out">Sacar de la carpeta</string>
+    <string name="folder_moved">Nota movida a %1$s</string>
+    <string name="folder_added">Archivo añadido a %1$s</string>
+    <string name="folder_change_icon">Cambiar icono</string>
+    <string name="folder_icon_title">Icono de la carpeta</string>
+    <string name="folder_icon_picture">Elegir una imagen</string>
+    <string name="folder_delete">Eliminar carpeta</string>
+    <string name="folder_delete_title">¿Eliminar esta carpeta?</string>
+    <string name="folder_delete_body">Lo que hay en %1$s vuelve al escritorio. No se elimina ninguna nota ni ningún archivo.</string>
+    <string name="folder_empty_title">Aquí no hay nada todavía</string>
+    <string name="folder_empty_body">Mantén pulsada una nota en el escritorio y elige Mover a una carpeta, o elige Añadir a una carpeta en el menú de un archivo.</string>
+    <plurals name="folder_items">
+        <item quantity="one">%1$d elemento</item>
+        <item quantity="other">%1$d elementos</item>
+    </plurals>
     <string name="quick_todo_add_tile">Icono de Tareas en Ajustes rápidos</string>
     <string name="quick_todo_tile_added">Icono de Tareas añadido. Desliza hacia abajo para abrir tu lista sobre cualquier pantalla</string>
     <string name="quick_todo_tile_already">El icono de Tareas ya está en Ajustes rápidos</string>

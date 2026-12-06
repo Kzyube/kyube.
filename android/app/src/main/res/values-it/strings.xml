@@ -1802,6 +1802,26 @@
     <string name="md_open_as_pages">Apri come pagine</string>
     <string name="md_write_hint">Scrivi qui…</string>
     <string name="licences_role_markdown">File Markdown come note</string>
+    <string name="folder_new">Nuova cartella</string>
+    <string name="folder_new_more">Nuova cartella…</string>
+    <string name="folder_name_hint">Nome della cartella</string>
+    <string name="folder_move">Sposta in una cartella</string>
+    <string name="folder_add">Aggiungi a una cartella</string>
+    <string name="folder_take_out">Togli dalla cartella</string>
+    <string name="folder_moved">Nota spostata in %1$s</string>
+    <string name="folder_added">File aggiunto a %1$s</string>
+    <string name="folder_change_icon">Cambia icona</string>
+    <string name="folder_icon_title">Icona della cartella</string>
+    <string name="folder_icon_picture">Scegli un\'immagine</string>
+    <string name="folder_delete">Elimina cartella</string>
+    <string name="folder_delete_title">Eliminare questa cartella?</string>
+    <string name="folder_delete_body">Quello che c\'è in %1$s torna sulla scrivania. Nessuna nota o file viene eliminato.</string>
+    <string name="folder_empty_title">Ancora niente qui</string>
+    <string name="folder_empty_body">Tieni premuta una nota sulla scrivania e scegli Sposta in una cartella, oppure scegli Aggiungi a una cartella nel menu di un file.</string>
+    <plurals name="folder_items">
+        <item quantity="one">%1$d elemento</item>
+        <item quantity="other">%1$d elementi</item>
+    </plurals>
     <string name="quick_todo_add_tile">Riquadro Da fare nelle Impostazioni rapide</string>
     <string name="quick_todo_tile_added">Riquadro Da fare aggiunto. Scorri verso il basso per aprire la tua lista sopra qualsiasi schermata</string>
     <string name="quick_todo_tile_already">Il riquadro Da fare è già nelle Impostazioni rapide</string>

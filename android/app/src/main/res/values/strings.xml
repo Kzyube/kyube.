@@ -1842,6 +1842,26 @@
     <string name="md_open_as_pages">Open as pages</string>
     <string name="md_write_hint">Write here…</string>
     <string name="licences_role_markdown">Markdown files as notes</string>
+    <string name="folder_new">New folder</string>
+    <string name="folder_new_more">New folder…</string>
+    <string name="folder_name_hint">Folder name</string>
+    <string name="folder_move">Move to folder</string>
+    <string name="folder_add">Add to folder</string>
+    <string name="folder_take_out">Take out of folder</string>
+    <string name="folder_moved">Moved to %1$s</string>
+    <string name="folder_added">Added to %1$s</string>
+    <string name="folder_change_icon">Change icon</string>
+    <string name="folder_icon_title">Folder icon</string>
+    <string name="folder_icon_picture">Choose a picture</string>
+    <string name="folder_delete">Delete folder</string>
+    <string name="folder_delete_title">Delete this folder?</string>
+    <string name="folder_delete_body">What\'s in %1$s goes back to the desk. No note or file is deleted.</string>
+    <string name="folder_empty_title">Nothing in here yet</string>
+    <string name="folder_empty_body">Hold a note on the desk and choose Move to folder, or choose Add to folder in a file\'s menu.</string>
+    <plurals name="folder_items">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
     <string name="quick_todo_add_tile">To-do tile in Quick Settings</string>
     <string name="quick_todo_tile_added">To-do tile added. Swipe down to open your list over any screen</string>
     <string name="quick_todo_tile_already">The To-do tile is already in Quick Settings</string>
