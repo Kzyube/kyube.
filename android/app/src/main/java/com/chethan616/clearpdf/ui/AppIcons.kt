@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.dp
  */
 @Suppress("DEPRECATION")
 object LucideIcons {
+    val HardDrive: ImageVector get() = Icons.Rounded.Storage
     val AArrowDown: ImageVector get() = Icons.Rounded.TextDecrease
     val AArrowUp: ImageVector get() = Icons.Rounded.TextIncrease
     val ALargeSmall: ImageVector get() = Icons.Rounded.FormatSize

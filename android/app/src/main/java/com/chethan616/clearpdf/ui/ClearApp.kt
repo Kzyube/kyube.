@@ -127,7 +127,19 @@ fun ClearApp(vm: AppViewModel, onBrowse: () -> Unit, onPickSignatureImage: () ->
             ProvideGlassHaptics {
                 // Adaptive luminance: one sampler of the window for every screen's glass
                 com.chethan616.clearpdf.ui.glass.ProvideScreenInk(enabled = com.chethan616.clearpdf.ui.glass.GlassSettings.adaptive) {
-                    CompositionLocalProvider(LocalGlassOverlayHost provides overlays, LocalHomeVm provides vm) { Shell(vm, onBrowse, onPickSignatureImage) }
+                    CompositionLocalProvider(LocalGlassOverlayHost provides overlays, LocalHomeVm provides vm) {
+                        Shell(vm, onBrowse, onPickSignatureImage)
+                        if (vm.locked) {
+                            androidx.compose.ui.window.Dialog(
+                                onDismissRequest = {},
+                                properties = androidx.compose.ui.window.DialogProperties(
+                                    dismissOnBackPress = false, dismissOnClickOutside = false,
+                                    usePlatformDefaultWidth = false, decorFitsSystemWindows = false,
+                                    securePolicy = androidx.compose.ui.window.SecureFlagPolicy.SecureOn,
+                                ),
+                            ) { LockCover(vm) }
+                        }
+                    }
                 }
             }
         }
@@ -554,5 +566,26 @@ private fun PasswordDialog(vm: AppViewModel, req: PasswordRequest) {
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
             keyboardActions = KeyboardActions(onDone = { if (pw.isNotEmpty()) vm.answerPassword(pw) }),
         )
+    }
+}
+
+/** App lock (#187): the app covered, asking at once, with a button to ask again. */
+@Composable
+private fun LockCover(vm: AppViewModel) {
+    val c = com.chethan616.clearpdf.ui.theme.clear
+    LaunchedEffect(Unit) { vm.unlock() }
+    BackHandler { }
+    androidx.compose.foundation.layout.Box(
+        androidx.compose.ui.Modifier.fillMaxSize().background(c.solidPanel)
+            .pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent().changes.forEach { it.consume() } } },
+        contentAlignment = androidx.compose.ui.Alignment.Center,
+    ) {
+        androidx.compose.foundation.layout.Column(horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
+            androidx.compose.material3.Icon(LucideIcons.Lock, null, tint = c.ink, modifier = androidx.compose.ui.Modifier.size(44.dp))
+            androidx.compose.foundation.layout.Spacer(androidx.compose.ui.Modifier.height(16.dp))
+            androidx.compose.material3.Text(androidx.compose.ui.res.stringResource(R.string.lock_locked), style = com.chethan616.clearpdf.ui.theme.ClearType.Title, color = c.ink)
+            androidx.compose.foundation.layout.Spacer(androidx.compose.ui.Modifier.height(20.dp))
+            com.chethan616.clearpdf.ui.glass.GlassTextAction(androidx.compose.ui.res.stringResource(R.string.lock_unlock), { vm.unlock() }, primary = true)
+        }
     }
 }

@@ -1790,6 +1790,18 @@
     <string name="app_language_simplified_chinese" translatable="false">简体中文</string>
     <string name="home_category_move_up">Move up</string>
     <string name="home_category_move_down">Move down</string>
+    <string name="lock_app">App lock</string>
+    <string name="lock_app_body">Ask for your fingerprint, face or phone PIN when kyube. opens</string>
+    <string name="lock_locked">kyube. is locked</string>
+    <string name="lock_unlock">Unlock</string>
+    <string name="lock_unlock_title">Unlock kyube.</string>
+    <string name="lock_note_open">Open locked note</string>
+    <string name="lock_note_lock">Lock note</string>
+    <string name="lock_note_unlock">Unlock note</string>
+    <string name="lock_note_locked">Locked</string>
+    <string name="lock_needs_screen_lock">Set a screen lock in Android settings first</string>
+    <string name="settings_keep_copies">Keep copies of opened files</string>
+    <string name="settings_keep_copies_body">Lets Recent reopen files other apps shared once. Off, a file\'s copy is deleted when you close it</string>
     <string name="viewer_open_another">Open another file</string>
     <string name="quick_todo_add_tile">To-do tile in Quick Settings</string>
     <string name="quick_todo_tile_added">To-do tile added. Swipe down to open your list over any screen</string>

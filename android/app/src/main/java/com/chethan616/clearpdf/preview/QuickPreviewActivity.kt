@@ -78,7 +78,10 @@ class QuickPreviewActivity : ComponentActivity() {
             return
         }
         // the user turned Quick Preview off: straight to the full viewer
-        if (!getSharedPreferences("app", MODE_PRIVATE).getBoolean("quickPreview", true)) {
+        val preferences = getSharedPreferences("app", MODE_PRIVATE)
+        if (!preferences.getBoolean("quickPreview", true) ||
+            (preferences.getBoolean("appLock", false) && com.chethan616.clearpdf.ui.AppLock.canLock(this))
+        ) {
             expand()
             return
         }

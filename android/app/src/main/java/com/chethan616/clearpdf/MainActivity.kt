@@ -151,6 +151,7 @@ class MainActivity : ComponentActivity() {
                 })
             }
         }
+        lifecycleScope.launch { for (ask in vm.authRequests) com.chethan616.clearpdf.ui.AppLock.ask(this@MainActivity, ask.title, then = ask.then) }
         lifecycleScope.launch {
             for (kind in vm.filePicks) {
                 pickKind = kind
@@ -236,6 +237,18 @@ class MainActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         vm.onResumed()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        vm.onAppStarted()
+        // with the app locked, the recent apps screen shows no picture of what's open (#187)
+        if (android.os.Build.VERSION.SDK_INT >= 33) setRecentsScreenshotEnabled(!vm.appLock)
+    }
+
+    override fun onStop() {
+        super.onStop()
+        vm.onAppStopped()
     }
 
     override fun onNewIntent(intent: Intent) {
