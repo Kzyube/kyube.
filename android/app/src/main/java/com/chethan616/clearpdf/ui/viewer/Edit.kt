@@ -253,12 +253,17 @@ private fun EditFormatBar(vm: AppViewModel, doc: OpenDocument, para: Paragraph) 
             val picked = vm.editRange?.takeIf { vm.editing != null }
             val boldNow = if (picked != null) vm.rangeStyled(para, picked) else para.bold
             val italicNow = if (picked != null) vm.rangeStyled(para, picked, italic = true) else para.italic
+            // the whole paragraph, as a range over all of it: in its own face, keeping its rows (#158)
+            val whole = androidx.compose.ui.text.TextRange(0, (vm.editDraft?.takeIf { vm.editing != null } ?: para.text).length)
+            val rtl = para.text.any { Character.getDirectionality(it).let { d -> d == Character.DIRECTIONALITY_RIGHT_TO_LEFT || d == Character.DIRECTIONALITY_RIGHT_TO_LEFT_ARABIC } }
             LetterButton("T", stringResource(R.string.edit_bold), boldNow, weight = FontWeight.Black) {
                 if (picked != null) vm.styleRange(doc, para, picked, bold = !boldNow, italic = italicNow)
+                else if (!rtl) vm.styleRange(doc, para, whole, bold = !para.bold, italic = para.italic)
                 else vm.styleParagraph(doc, para, mapOf("bold" to !para.bold))
             }
             LetterButton("T", stringResource(R.string.edit_italic), italicNow, italic = true) {
                 if (picked != null) vm.styleRange(doc, para, picked, bold = boldNow, italic = !italicNow)
+                else if (!rtl) vm.styleRange(doc, para, whole, bold = para.bold, italic = !para.italic)
                 else vm.styleParagraph(doc, para, mapOf("italic" to !para.italic))
             }
             LetterButton("T", stringResource(R.string.edit_underline), underline, underline = true) {
@@ -433,7 +438,7 @@ fun BoxScope.EditOverlay(vm: AppViewModel, doc: OpenDocument) {
         val dash = PathEffect.dashPathEffect(floatArrayOf(8f, 6f))
         // with a paragraph or picture selected, the reference shows only that one's outline
         if (selected == null && vm.editImage == null) for (p in pages) {
-            for (para in vm.paragraphs[p].orEmpty()) {
+            for (para in doc.paragraphs[p].orEmpty()) {
                 val a = doc.viewer.pageToScreen(p, para.box[0], para.box[1])
                 val b = doc.viewer.pageToScreen(p, para.box[2], para.box[3])
                 drawRect(accent.copy(alpha = 0.6f), topLeft = Offset(a.x - 3f, a.y - 3f), size = Size(b.x - a.x + 6f, b.y - a.y + 6f), style = Stroke(width = 1.dp.toPx(), pathEffect = dash))
@@ -576,13 +581,15 @@ private fun BoxScope.InlineEditor(vm: AppViewModel, doc: OpenDocument, para: Par
     }
     LaunchedEffect(para) { runCatching { focus.requestFocus() } }
     val ime = androidx.compose.foundation.layout.WindowInsets.ime.getBottom(density)
-    LaunchedEffect(ime) {
-        if (ime <= 0) return@LaunchedEffect
-        val v = doc.viewer
-        // the formatting bar (and a panel) sit on the keyboard: keep the box's bottom clear of them
-        val clear = v.viewH - ime - with(density) { (BottomBarHeight + 64.dp).toPx() }
-        if (b.y > clear) v.setScroll(v.scrollX, v.scrollY + (b.y - clear))
+    val bar = doc.controller.toolBarPx
+    // the formatting bar (and a panel) sit on the keyboard: keep the box's bottom clear of them,
+    // measuring the bar rather than guessing at it, and again when a panel opens and it grows (#197)
+    LaunchedEffect(ime, bar) {
+        if (ime <= 0) doc.viewer.endTyping()
+        if (ime <= 0 && bar <= 0f) return@LaunchedEffect
+        doc.viewer.reveal(b.y, ime.toFloat(), bar)
     }
+    androidx.compose.runtime.DisposableEffect(para) { onDispose { doc.viewer.endTyping() } }
     LaunchedEffect(value.text) { vm.editDraft = value.text }
     // the paragraph's bold and italic words, drawn as they are on the page and kept on the words as
     // they are typed around (#127: a bold word stays the only bold one)

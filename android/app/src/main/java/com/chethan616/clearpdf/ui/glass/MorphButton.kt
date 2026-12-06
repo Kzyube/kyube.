@@ -151,7 +151,7 @@ fun MorphButtonSurface(
     }
     val glyph: @Composable () -> Unit = icon ?: MorphAnchors.glyphAt(anchor) ?: {}
     // Android 13+: the liquid version (the glass shaders it needs); before that the plain expansion
-    if (!com.chethan616.clearpdf.ui.theme.clear.clean && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
+    if (!com.chethan616.clearpdf.ui.theme.clear.clean && !GlassSettings.reduceTransparency && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
         LiquidMorphSurface(anchor, open, onDismiss, gone, menuWidth, maxHeight, glyph, ghost, body)
     } else {
         RectMorphSurface(anchor, open, onDismiss, gone, menuWidth, maxHeight, glyph, ghost, body)
@@ -246,6 +246,14 @@ private fun RectMorphSurface(
             Unit
         }
         val fade = remember { Animatable(1f) }
+        // the window turned with the menu up (#157): it vanishes and closes (see LiquidMorphSurface)
+        val resized = windowResized()
+        LaunchedEffect(resized) {
+            if (resized) {
+                fade.snapTo(0f)
+                onDismiss()
+            }
+        }
         LaunchedEffect(shut) {
             if (!shut) {
                 coroutineScope {
@@ -261,7 +269,7 @@ private fun RectMorphSurface(
                         tall.animateTo(1f, spring(maxOf(MotionSettings.damping(0.6f), 0.3f), MotionSettings.stiffness(181f), 0.0005f))
                     }
                 }
-            } else if (!ghost && MorphAnchors.glyphAt(anchor) == null) {
+            } else if (resized || (!ghost && MorphAnchors.glyphAt(anchor) == null)) {
                 fade.animateTo(0f, androidx.compose.animation.core.tween(150))
                 gone()
                 presence?.done()

@@ -82,7 +82,7 @@ private fun Modifier.glassControl(
     aroundOut: ((SurroundLuminance?) -> Unit)? = null,
 ): Modifier {
     val backdrop = LocalBackdrop.current
-    if (clear.clean) {
+    if (clear.clean || GlassSettings.reduceTransparency) {
         val panel = clear.solidPanel
         return clip(shape).drawBehind {
             val accent = tintAt?.invoke() ?: tint
@@ -192,6 +192,17 @@ fun rememberBeat(action: () -> Unit, millis: Long = BackBeatMillis): () -> Unit 
 }
 
 /**
+ * Put on a text field that sits on glass (or straight on a screen): the field gets a layer of its own,
+ * so its blinking cursor redraws only the field (#135). Without one, every blink repaints what holds it:
+ * a [glassBar]'s clipped, offscreen content with its glass buttons, or, for a field on no surface, the
+ * whole screen (which the glass stage also records a second time for the glass over it). That repaint is
+ * what flickered with the cursor on a 120 Hz phone. The fields that never flickered all had a layer
+ * already: the note editor's (each row of a list has one), the PDF viewer's find field (its fade) and
+ * [GlassTextField] (its clip). It draws nothing itself: the field looks the same.
+ */
+fun Modifier.typingLayer(): Modifier = graphicsLayer {}
+
+/**
  * A glass bar or capsule that holds buttons of its own (a toolbar, a group of bar buttons): the glass
  * of every glass control, swelling, leaning and jiggling under the finger by Settings ▸ Motion as iOS
  * 26's bars do, while the buttons inside take the taps. Its tint and blur are the glass style's
@@ -199,7 +210,7 @@ fun rememberBeat(action: () -> Unit, millis: Long = BackBeatMillis): () -> Unit 
  */
 @Composable
 fun Modifier.glassBar(shape: Shape = ChromeCapsule, surface: Color = Color.Unspecified, blur: Dp = 2.dp): Modifier {
-    if (clear.clean) {
+    if (clear.clean || GlassSettings.reduceTransparency) {
         val panel = clear.solidPanel
         return clip(shape).background(if (surface.isSpecified) surface.compositeOver(panel) else panel)
     }
@@ -318,7 +329,7 @@ fun HeaderGlassButton(onClick: () -> Unit, label: String, modifier: Modifier = M
 
 /** Material's rounded arrow_back_ios_new, the old app's Back glyph. */
 val BackArrow: ImageVector by lazy {
-    ImageVector.Builder("BackArrow", 24.dp, 24.dp, 24f, 24f).addPath(
+    ImageVector.Builder("BackArrow", 24.dp, 24.dp, 24f, 24f, autoMirror = true).addPath(
         PathParser().parsePathString(
             "M16.62,2.99c-0.49,-0.49 -1.28,-0.49 -1.77,0L6.54,11.3c-0.39,0.39 -0.39,1.02 0,1.41l8.31,8.31c0.49,0.49 1.28,0.49 1.77,0 0.49,-0.49 0.49,-1.28 0,-1.77L9.38,12l7.25,-7.25c0.48,-0.48 0.48,-1.28 -0.01,-1.76z"
         ).toNodes(),

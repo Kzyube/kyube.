@@ -34,7 +34,11 @@ import java.io.FileOutputStream
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-class MainActivity : ComponentActivity() {
+/**
+ * The app's window. There is one main window (single task: the launcher, widgets and files other
+ * apps open all come back to it); [WindowActivity] is the same window opened again beside it (#152).
+ */
+open class MainActivity : ComponentActivity() {
 
     override fun attachBaseContext(newBase: android.content.Context) {
         super.attachBaseContext(com.chethan616.clearpdf.ui.utils.AppLocale.wrap(newBase))
@@ -65,7 +69,9 @@ class MainActivity : ComponentActivity() {
     private val pickMany = registerForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris -> vm.onFilesPicked(pickKind, uris) }
     private val pickOne = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> vm.onFilesPicked(pickKind, listOfNotNull(uri)) }
 
-    private val saveCopy = registerForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")) { uri -> vm.copyTo(uri) }
+    private val saveCopy = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        vm.copyTo(result.data?.data.takeIf { result.resultCode == RESULT_OK })
+    }
     private val takePhoto = registerForActivityResult(ActivityResultContracts.TakePicture()) { ok -> vm.onScanPhoto(ok) }
     private val pickImage = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> vm.addImage(uri) }
     private val pickSignature = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> vm.importSignatureImage(uri) }
@@ -86,6 +92,16 @@ class MainActivity : ComponentActivity() {
             if (pendingNoteCamera) vm.onNoteCamera(false) else vm.onScanPhoto(false)
             vm.tell(getString(R.string.main_error_not_allowed))
         }
+    }
+
+    private val scanGallery = registerForActivityResult(ActivityResultContracts.PickMultipleVisualMedia()) { uris ->
+        vm.importScanPhotos(uris)
+    }
+
+    private var launchingPdfTabPicker = false
+    private val pickTab = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        launchingPdfTabPicker = false
+        vm.onFilesPicked(FilePickKind.PdfTab, listOfNotNull(uri))
     }
 
     private fun requestPhoto(uri: Uri, note: Boolean) {
@@ -118,6 +134,7 @@ class MainActivity : ComponentActivity() {
         com.chethan616.clearpdf.ui.utils.AppLocale.migrateLegacyLocale(this)
         if (savedInstanceState == null) openFromIntent(intent)
         collectRequests()
+        if (savedInstanceState == null) vm.offerCrashReport(this)
         GlassSettings.load(this)
         setContent {
             ClearApp(
@@ -136,7 +153,16 @@ class MainActivity : ComponentActivity() {
         // a document another app opened was closed: back to that app, not Home (#47)
         lifecycleScope.launch { for (u in vm.leave) finish() }
         lifecycleScope.launch { for ((file, name) in vm.prints) print(file, name) }
-        lifecycleScope.launch { for (name in vm.saveCopyRequests) launchSafely { saveCopy.launch(name) } }
+        lifecycleScope.launch {
+            for (name in vm.saveCopyRequests) launchSafely {
+                saveCopy.launch(Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
+                    addCategory(Intent.CATEGORY_OPENABLE)
+                    type = DocumentTypes.mimeOf(name)
+                    putExtra(Intent.EXTRA_TITLE, name)
+                })
+            }
+        }
+        lifecycleScope.launch { for (ask in vm.authRequests) com.chethan616.clearpdf.ui.AppLock.ask(this@MainActivity, ask.title, then = ask.then) }
         lifecycleScope.launch {
             for (kind in vm.filePicks) {
                 pickKind = kind
@@ -145,6 +171,10 @@ class MainActivity : ComponentActivity() {
                         FilePickKind.Combine -> pickMany.launch(arrayOf("application/pdf", "image/*", "text/plain") + OFFICE_TYPES)
                         FilePickKind.Create -> pickMany.launch(arrayOf("image/*", "text/plain", "application/pdf") + OFFICE_TYPES)
                         FilePickKind.Insert -> pickOne.launch(arrayOf(DocumentTypes.PDF))
+                        FilePickKind.PdfTab -> {
+                            pickTab.launch(arrayOf(DocumentTypes.PDF))
+                            launchingPdfTabPicker = true
+                        }
                         FilePickKind.Open -> pickOne.launch(DocumentTypes.PICKABLE)
                         // .p12 / .pfx: providers type them as PKCS #12, or not at all
                         FilePickKind.DigitalId -> pickOne.launch(arrayOf("application/x-pkcs12", "application/pkcs12", "application/octet-stream"))
@@ -159,6 +189,11 @@ class MainActivity : ComponentActivity() {
             }
         }
         lifecycleScope.launch { for (d in vm.imagePicks) launchSafely { pickImage.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) } }
+        lifecycleScope.launch {
+            for (request in vm.scanGalleryRequests) launchSafely {
+                scanGallery.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+            }
+        }
         lifecycleScope.launch { for (u in vm.photoPicks) launchSafely { pickPhotos.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) } }
         lifecycleScope.launch { for (u in vm.notePhotoPicks) launchSafely { pickNotePhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) } }
         lifecycleScope.launch { for (u in vm.audioPicks) launchSafely { pickAudio.launch("audio/*") } }
@@ -194,6 +229,13 @@ class MainActivity : ComponentActivity() {
     override fun onKeyDown(keyCode: Int, event: android.view.KeyEvent): Boolean =
         vm.viewerKey(keyCode, event.isCtrlPressed) || super.onKeyDown(keyCode, event)
 
+    // Split screen with a second window (#152): both are resumed at once, so coming back to this one
+    // is no resume; what the other window changed in Recent shows when this one is touched again.
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus && isInMultiWindowMode) vm.reloadRecentList()
+    }
+
     override fun onUserInteraction() {
         super.onUserInteraction()
         lastTouch = System.currentTimeMillis()
@@ -211,12 +253,25 @@ class MainActivity : ComponentActivity() {
 
     override fun onPause() {
         super.onPause()
-        vm.onPause()
+        if (!launchingPdfTabPicker) vm.onPause()
+        launchingPdfTabPicker = false
     }
 
     override fun onResume() {
         super.onResume()
         vm.onResumed()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        vm.onAppStarted()
+        // with the app locked, the recent apps screen shows no picture of what's open (#187)
+        if (android.os.Build.VERSION.SDK_INT >= 33) setRecentsScreenshotEnabled(!vm.appLock)
+    }
+
+    override fun onStop() {
+        super.onStop()
+        vm.onAppStopped()
     }
 
     override fun onNewIntent(intent: Intent) {

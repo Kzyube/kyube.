@@ -95,7 +95,7 @@ fun GlassTabs(
     textStyle: TextStyle = ClearType.Label,
 ) {
     val c = clear
-    if (c.clean) {
+    if (c.clean || GlassSettings.reduceTransparency) {
         Row(modifier.clip(Capsule).background(c.solidPanel).selectableGroup().padding(2.dp),
             verticalAlignment = Alignment.CenterVertically) {
             tabs.forEachIndexed { index, tab ->

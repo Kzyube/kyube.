@@ -62,6 +62,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onSizeChanged
 import com.kyant.backdrop.drawBackdrop
 import com.kyant.backdrop.effects.lens
 import androidx.compose.ui.geometry.Rect
@@ -99,6 +100,7 @@ fun ViewerScreen(vm: AppViewModel, doc: OpenDocument) {
     val density = LocalDensity.current
     val view = LocalView.current
     val context = LocalContext.current
+    var showTabs by remember { mutableStateOf(false) }
     var moreMenuAnchor by remember { mutableStateOf(Rect.Zero) }
     // More opened from its circle: the circle itself becomes the menu (MorphButtonSurface), hidden in the bar meanwhile
     var moreFromButton by remember { mutableStateOf(false) }
@@ -158,11 +160,11 @@ fun ViewerScreen(vm: AppViewModel, doc: OpenDocument) {
     // Reopen where the reader left off.
     LaunchedEffect(doc) {
         snapshotFlow { doc.viewer.viewW }.collect { w ->
-            if (w > 0f) vm.pendingPage?.let { p ->
-                val spot = vm.pendingSpot
+            if (w > 0f && !doc.readingMode) doc.pendingPage?.let { p ->
+                val spot = doc.pendingSpot
                 if (spot != null) doc.viewer.showSpot(p, spot.first, spot.second, spot.third) else doc.viewer.goToPage(p)
-                vm.pendingPage = null
-                vm.pendingSpot = null
+                doc.pendingPage = null
+                doc.pendingSpot = null
             }
         }
     }
@@ -370,7 +372,8 @@ fun ViewerScreen(vm: AppViewModel, doc: OpenDocument) {
             ) {
                 Text(doc.title.removeSuffix(".pdf"), color = Color(0xFF202020), fontSize = 13.sp, maxLines = 1)
                 Spacer(Modifier.width(4.dp))
-                Text("PDF", color = Color(0xFF202020), fontSize = 11.sp)
+                // the file's own type: a Word document or a deck said "PDF" here too
+                Text(if (doc.isOffice) com.chethan616.clearpdf.ui.desk.kindBadge(doc.name).first else "PDF", color = Color(0xFF202020), fontSize = 11.sp)
             }
         }
 
@@ -415,7 +418,10 @@ fun ViewerScreen(vm: AppViewModel, doc: OpenDocument) {
                                 ctl.searching = true
                                 ctl.sheet = ViewerSheet.None
                             }),
+                            tabCount = vm.openDocuments.size,
+                            onTabs = if (doc.isOffice) null else ({ showTabs = true }),
                             onShare = { vm.share(doc) },
+                            onOpen = if (vm.openButtonInViewer) ({ vm.openAnother(doc) }) else null,
                             onMore = { anchor ->
                                 moreMenuAnchor = anchor
                                 if (ctl.sheet == ViewerSheet.More) {
@@ -460,11 +466,14 @@ fun ViewerScreen(vm: AppViewModel, doc: OpenDocument) {
             }
         }
         // the Read Aloud player takes the bottom bar's place
-        // while typing on the page, the bar (with its formatting) rides above the keyboard
-        if (vm.readAloud == null && vm.fieldActions == null) Column(Modifier.fillMaxWidth().align(Alignment.BottomCenter).then(if (vm.editing != null || vm.wordEditing == doc) Modifier.imePadding() else Modifier)) {
+        // while typing on the page, in a Word document, or in a text placed on a page, the bar rides
+        // above the keyboard, so it can be reached and never covers what is being typed (#197)
+        val typing = vm.editing != null || vm.wordEditing == doc || vm.addTextPrompt != null || vm.textPrompt != null || vm.fillTextPrompt != null
+        if (vm.readAloud == null && vm.fieldActions == null) Column(Modifier.fillMaxWidth().align(Alignment.BottomCenter).then(if (typing) Modifier.imePadding() else Modifier)) {
             vm.success?.let { SuccessBannerView(it, onClose = { vm.success = null }) }
             GlassBars(ctl.barsVisible && !ctl.searching && !vm.readingMode, fromTop = false) {
-                Column(barSides) {
+                // measured as drawn (a formatting panel makes it taller): the boxes typed in keep clear of it
+                Column(barSides.then(Modifier.onSizeChanged { ctl.toolBarPx = it.height.toFloat() })) {
                     if (vm.wordEditing == doc) {
                         WordEditDock(vm, doc)
                     } else if (ctl.tool == ViewerTool.None) {
@@ -509,6 +518,7 @@ fun ViewerScreen(vm: AppViewModel, doc: OpenDocument) {
                 ViewerSheet.ViewSettings -> ViewSettingsSheet(vm, doc)
                 ViewerSheet.Bookmarks -> BookmarksSheet(vm, doc)
                 ViewerSheet.Attachments -> AttachmentsSheet(vm, doc)
+                ViewerSheet.ExportHighlights -> ExportHighlightsSheet(vm, doc)
                 ViewerSheet.Comments -> Unit
                 ViewerSheet.MoreTools -> MoreToolsSheet(vm, doc, moreToolsMenuAnchor)
                 ViewerSheet.SaveAs -> SaveAsSheet(vm, doc)
@@ -518,6 +528,7 @@ fun ViewerScreen(vm: AppViewModel, doc: OpenDocument) {
                 ViewerSheet.None -> Unit
             }
         }
+        if (showTabs) PdfTabSheet(vm, doc, onDismiss = { showTabs = false })
         if (ctl.sheet == ViewerSheet.Comments) CommentListScreen(vm, doc)
         vm.pageMenu?.takeIf { it.doc === doc }?.let { PageMenuView(vm, it) }
         if (vm.imageSource?.first === doc) {
@@ -565,6 +576,7 @@ private fun toolHint(tool: ViewerTool, markup: TextMarkup, doc: OpenDocument): S
     ViewerTool.Draw -> text(R.string.viewer_hint_draw)
     ViewerTool.Comment -> text(R.string.viewer_hint_comment)
     ViewerTool.Text -> text(R.string.viewer_hint_text)
+    ViewerTool.Measure -> text(R.string.measure_hint)
     ViewerTool.FillSign -> if (doc.info.fields > 0u) null else text(R.string.viewer_hint_fill_sign)
     else -> null
 }

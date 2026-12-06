@@ -48,6 +48,8 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -127,7 +129,19 @@ fun ClearApp(vm: AppViewModel, onBrowse: () -> Unit, onPickSignatureImage: () ->
             ProvideGlassHaptics {
                 // Adaptive luminance: one sampler of the window for every screen's glass
                 com.chethan616.clearpdf.ui.glass.ProvideScreenInk(enabled = com.chethan616.clearpdf.ui.glass.GlassSettings.adaptive) {
-                    CompositionLocalProvider(LocalGlassOverlayHost provides overlays, LocalHomeVm provides vm) { Shell(vm, onBrowse, onPickSignatureImage) }
+                    CompositionLocalProvider(LocalGlassOverlayHost provides overlays, LocalHomeVm provides vm) {
+                        Shell(vm, onBrowse, onPickSignatureImage)
+                        if (vm.locked) {
+                            androidx.compose.ui.window.Dialog(
+                                onDismissRequest = {},
+                                properties = androidx.compose.ui.window.DialogProperties(
+                                    dismissOnBackPress = false, dismissOnClickOutside = false,
+                                    usePlatformDefaultWidth = false, decorFitsSystemWindows = false,
+                                    securePolicy = androidx.compose.ui.window.SecureFlagPolicy.SecureOn,
+                                ),
+                            ) { LockCover(vm) }
+                        }
+                    }
                 }
             }
         }
@@ -163,15 +177,20 @@ private fun Shell(vm: AppViewModel, onBrowse: () -> Unit, onPickSignatureImage: 
     BackHandler(enabled = doc == null && vm.onboarded && !vm.settingsOpen && vm.openNote == null && vm.homeTab != HomeTab.Home && vm.toolScreen == null) { vm.homeTab = HomeTab.Home }
     BackHandler(enabled = vm.editingPhoto != null) { vm.editingPhoto = null }
     BackHandler(enabled = doc == null && vm.onboarded && !vm.settingsOpen && vm.openNote == null && vm.homeTab == HomeTab.Home && vm.deskPages.isNotEmpty() && vm.toolScreen == null) { vm.closeDeskPage() }
+    // a folder's page (#192): Back closes it, back to the desk
+    BackHandler(enabled = doc == null && vm.onboarded && !vm.settingsOpen && vm.openNote == null && vm.homeTab == HomeTab.Home && vm.deskPages.isEmpty() && vm.openFolder != null && vm.toolScreen == null) { vm.closeFolder() }
 
     val route = when {
         !vm.onboarded -> "welcome"
         vm.settingsOpen -> "settings"
         vm.openNote != null -> "note:" + vm.openNote
         vm.homeTab == HomeTab.Home && vm.deskPages.isNotEmpty() -> "page:" + vm.deskPages.last().name
+        // after the notes and the desk's pages: what is opened from a folder comes back to it
+        vm.homeTab == HomeTab.Home && vm.openFolder != null -> "folder:" + vm.openFolder
         else -> vm.homeTab.name
     }
-    val onDesk = doc == null && (route == HomeTab.Home.name || route == "page:Today") && vm.toolScreen == null && vm.signaturePad == null && vm.certSign == null && !vm.idCreate && vm.editingPhoto == null && vm.presenting == null
+    // (not while a document from Quick Preview opens: the desk's dock flashed over the fading card)
+    val onDesk = doc == null && !vm.expandingPreview && (route == HomeTab.Home.name || route == "page:Today") && vm.toolScreen == null && vm.signaturePad == null && vm.certSign == null && !vm.idCreate && vm.editingPhoto == null && vm.presenting == null
     val desk = remember { DeskState(scope) }
     var dockIntoNote by remember { mutableStateOf(false) }
     var dockFromNote by remember { mutableStateOf(false) }
@@ -203,10 +222,13 @@ private fun Shell(vm: AppViewModel, onBrowse: () -> Unit, onPickSignatureImage: 
                         r == "welcome" -> Onboarding(vm)
                         r == "settings" -> SettingsScreen(vm)
                         r.startsWith("note:") -> NoteEditor(vm, r.removePrefix("note:"))
-                        r == HomeTab.Files.name -> FilesScreen(vm, onBrowse)
+                        r == HomeTab.Files.name -> FilesScreen(vm, onBrowse, acceptsBack = route == r && doc == null &&
+                            vm.toolScreen == null && vm.editingImage == null && vm.previewingMap == null &&
+                            vm.signaturePad == null && vm.editingPhoto == null)
                         r == HomeTab.Tools.name -> ToolsScreen(vm)
                         r == "page:Today" -> com.chethan616.clearpdf.ui.home.TodayScreen(vm)
                         r == "page:Thoughts" -> com.chethan616.clearpdf.ui.home.ThoughtsScreen(vm, desk)
+                        r.startsWith("folder:") -> HomeScreen(vm, desk, folderId = r.removePrefix("folder:"))
                         else -> HomeScreen(vm, desk)
                     }
                 }
@@ -214,7 +236,25 @@ private fun Shell(vm: AppViewModel, onBrowse: () -> Unit, onPickSignatureImage: 
             // from Quick Preview: the viewer's own ground instead of the desk while the document opens,
             // so the window comes in on one quiet colour and the document rises as it does from the desk
             if (vm.expandingPreview) {
-                Box(Modifier.fillMaxSize().background(pdfColors.desk))
+                Box(Modifier.fillMaxSize().background(pdfColors.desk)) {
+                    // the page the preview's card was showing, in the same place, until the document
+                    // rises over it: the ground was a blank, dark screen for a moment (a flicker)
+                    val copy = vm.expandingCopy
+                    var page by remember(copy) { mutableStateOf<androidx.compose.ui.graphics.ImageBitmap?>(null) }
+                    LaunchedEffect(copy) {
+                        if (copy != null) page = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { vm.thumbnails.of(copy, 1200)?.asImageBitmap() }.getOrNull() }
+                        // the viewer shows it too, until its own render of the page arrives
+                        vm.expandingPage = page
+                        vm.document?.images?.let { imgs -> page?.let { imgs.seedBase(0, it) } }
+                    }
+                    page?.let {
+                        androidx.compose.foundation.Image(
+                            it, null,
+                            modifier = Modifier.align(Alignment.Center).fillMaxWidth(0.86f).fillMaxHeight(0.46f),
+                            contentScale = androidx.compose.ui.layout.ContentScale.Fit,
+                        )
+                    }
+                }
                 LaunchedEffect(Unit) {
                     // the card sat at the bottom of the screen: the document grows from there
                     LastTouch.x = Float.NaN
@@ -223,7 +263,7 @@ private fun Shell(vm: AppViewModel, onBrowse: () -> Unit, onPickSignatureImage: 
                 }
             }
             // the document rises over the desk (translation and a cheap fade: no scaling, no layer)
-            Reveal(doc, reveal) { Viewer(vm, it) }
+            Reveal(doc, reveal) { current -> androidx.compose.runtime.key(current.id) { Viewer(vm, current) } }
             // a tool's own screen opens over whatever it was started from: the desk or a document
             Box(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))) {
                 vm.toolScreen?.let { ToolScreenHost(vm, it) }
@@ -232,6 +272,7 @@ private fun Shell(vm: AppViewModel, onBrowse: () -> Unit, onPickSignatureImage: 
                 vm.presenting?.let { d -> com.chethan616.clearpdf.ui.viewer.PresentMode(vm, d) { vm.presenting = null } }
                 vm.editingPhoto?.let { (note, picture) -> com.chethan616.clearpdf.ui.notes.PhotoEditScreen(vm, note, picture) { vm.editingPhoto = null } }
                 vm.editingImage?.let { image -> com.chethan616.clearpdf.ui.notes.PhotoEditScreen(vm, image) { vm.closeImage() } }
+                vm.editingMarkdown?.let { md -> androidx.compose.runtime.key(md) { com.chethan616.clearpdf.ui.notes.MarkdownScreen(vm, md) } }
                 vm.previewingMap?.let { m ->
                     com.chethan616.clearpdf.ui.notes.MindMapPreview(
                         vm, m.doc, m.name.substringBeforeLast('.'),
@@ -261,7 +302,7 @@ private fun Shell(vm: AppViewModel, onBrowse: () -> Unit, onPickSignatureImage: 
             }
             // a voice memo started from Thought of the day records in the dock there too
             val recordingOnPage = doc == null && route == "page:Thoughts" && desk.recorder != null
-            if ((onDesk || dockIntoNote || recordingOnPage) && vm.editingPhoto == null && vm.editingImage == null && vm.previewingMap == null && vm.presenting == null) {
+            if ((onDesk || dockIntoNote || recordingOnPage) && vm.editingPhoto == null && vm.editingImage == null && vm.editingMarkdown == null && vm.previewingMap == null && vm.presenting == null) {
                 CreateDock(vm, desk, onBrowse, intoNote = !onDesk && !recordingOnPage, fromNote = onDesk && dockFromNote) {
                     dockIntoNote = false
                     dockFromNote = false
@@ -280,6 +321,7 @@ private fun Shell(vm: AppViewModel, onBrowse: () -> Unit, onPickSignatureImage: 
 
     if (doc == null) vm.fileMenu?.let { at -> androidx.compose.runtime.key(at) { com.chethan616.clearpdf.ui.desk.FileMenu(vm, at) { if (vm.fileMenu == at) vm.fileMenu = null } } }
     com.chethan616.clearpdf.ui.desk.FileDialogs(vm)
+    com.chethan616.clearpdf.ui.home.FolderDialogs(vm)
     // the loader only for an open that takes a while: a quick one shouldn't flash a spinner first
     var slowOpen by remember { mutableStateOf(false) }
     LaunchedEffect(vm.opening) {
@@ -488,6 +530,13 @@ private fun Dialogs(vm: AppViewModel) {
             dismiss = stringResource(R.string.root_discard), onDismissButton = { vm.answerReadOnly(false) },
         ) { Text(stringResource(R.string.root_read_only_body, d.name), style = ClearType.Body, color = c.inkSoft) }
     }
+    vm.markdownReadOnly?.let { (md, _) ->
+        GlassDialog(
+            onDismiss = { vm.answerMarkdownReadOnly(null) }, title = stringResource(R.string.root_read_only_title), icon = LucideIcons.Lock, accent = Candy.Tangerine,
+            confirm = stringResource(R.string.common_save_copy), onConfirm = { vm.answerMarkdownReadOnly(true) },
+            dismiss = stringResource(R.string.root_discard), onDismissButton = { vm.answerMarkdownReadOnly(false) },
+        ) { Text(stringResource(R.string.root_read_only_body, md.name), style = ClearType.Body, color = c.inkSoft) }
+    }
     vm.linkPrompt?.let { url ->
         val shown = runCatching { android.net.Uri.parse(url).let { u -> "${u.scheme}://${u.host}${if (u.port > 0) ":${u.port}" else ""}" } }.getOrDefault(url)
         GlassDialog(
@@ -500,6 +549,16 @@ private fun Dialogs(vm: AppViewModel) {
             Text(message, style = ClearType.Body, color = c.ink)
         }
     }
+    // one mechanism for every question asked before the document changes for good: a page moved,
+    // turned or deleted, a whole element deleted, a page cropped
+    vm.confirmRequest?.let { q ->
+        GlassDialog(
+            onDismiss = { vm.answerConfirm(false) }, title = q.title, icon = q.icon,
+            destructive = q.destructive, accent = q.accent,
+            confirm = q.confirm, onConfirm = { vm.answerConfirm(true) },
+            dismiss = q.dismiss, onDismissButton = { vm.answerConfirm(false) },
+        ) { q.body?.let { Text(it, style = ClearType.Body, color = c.inkSoft) } }
+    }
     vm.confirmDeleteAllBookmarks?.let { d ->
         GlassDialog(
             onDismiss = { vm.confirmDeleteAllBookmarks = null }, title = stringResource(R.string.root_delete_bookmarks_title), icon = LucideIcons.BookmarkMinus, destructive = true,
@@ -511,6 +570,14 @@ private fun Dialogs(vm: AppViewModel) {
             onDismiss = { vm.readingModeBlocked = null }, title = stringResource(R.string.root_reading_mode_title), icon = LucideIcons.BookOpenText, accent = Candy.Sky,
             confirm = stringResource(R.string.common_ok), onConfirm = { vm.readingModeBlocked = null },
         ) { Text(stringResource(R.string.root_reading_mode_body), style = ClearType.Body, color = c.inkSoft) }
+    }
+    vm.ocrLanguagePrompt?.let {
+        GlassDialog(onDismiss = vm::dismissOcrLanguage, title = stringResource(R.string.ocr_language)) {
+            SheetRow(LucideIcons.Type, java.util.Locale.ENGLISH.displayLanguage, { vm.recognizeWithLanguage(null) })
+            vm.ocrModels.forEach { model ->
+                SheetRow(LucideIcons.Type, model.label, { vm.recognizeWithLanguage(model) })
+            }
+        }
     }
     vm.busy?.let { message ->
         GlassDialog(onDismiss = {}, title = null, dismissible = false) {
@@ -552,5 +619,26 @@ private fun PasswordDialog(vm: AppViewModel, req: PasswordRequest) {
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
             keyboardActions = KeyboardActions(onDone = { if (pw.isNotEmpty()) vm.answerPassword(pw) }),
         )
+    }
+}
+
+/** App lock (#187): the app covered, asking at once, with a button to ask again. */
+@Composable
+private fun LockCover(vm: AppViewModel) {
+    val c = com.chethan616.clearpdf.ui.theme.clear
+    LaunchedEffect(Unit) { vm.unlock() }
+    BackHandler { }
+    androidx.compose.foundation.layout.Box(
+        androidx.compose.ui.Modifier.fillMaxSize().background(c.solidPanel)
+            .pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent().changes.forEach { it.consume() } } },
+        contentAlignment = androidx.compose.ui.Alignment.Center,
+    ) {
+        androidx.compose.foundation.layout.Column(horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
+            androidx.compose.material3.Icon(LucideIcons.Lock, null, tint = c.ink, modifier = androidx.compose.ui.Modifier.size(44.dp))
+            androidx.compose.foundation.layout.Spacer(androidx.compose.ui.Modifier.height(16.dp))
+            androidx.compose.material3.Text(androidx.compose.ui.res.stringResource(R.string.lock_locked), style = com.chethan616.clearpdf.ui.theme.ClearType.Title, color = c.ink)
+            androidx.compose.foundation.layout.Spacer(androidx.compose.ui.Modifier.height(20.dp))
+            com.chethan616.clearpdf.ui.glass.GlassTextAction(androidx.compose.ui.res.stringResource(R.string.lock_unlock), { vm.unlock() }, primary = true)
+        }
     }
 }

@@ -64,6 +64,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.chethan616.clearpdf.R
 import com.chethan616.clearpdf.ui.LucideIcons
+import com.chethan616.clearpdf.ui.screenColumn
 import com.chethan616.clearpdf.ui.glass.GlassCircle
 import com.chethan616.clearpdf.ui.glass.BarGlyphButton
 import com.chethan616.clearpdf.ui.glass.GlassIcon
@@ -126,6 +127,13 @@ fun ViewerTopBar(
     redoLabel: String? = null,
     /** More has become its menu ([com.chethan616.clearpdf.ui.glass.MorphButtonSurface]): the circle is that glass now. */
     moreHidden: Boolean = false,
+    /**
+     * Preferences ▸ Reading (#29): Share's place holds Open (another file, [onOpen]) instead, and
+     * holding it shares. Null: Share, as the bar comes.
+     */
+    onOpen: (() -> Unit)? = null,
+    tabCount: Int,
+    onTabs: (() -> Unit)?,
 ) {
     Row(
         Modifier.fillMaxWidth().height(TopBarHeight).padding(horizontal = 12.dp),
@@ -172,8 +180,14 @@ fun ViewerTopBar(
                 modifier = Modifier.graphicsLayer { alpha = contentAlpha.coerceIn(0f, 1f) },
                 enabled = contentAlpha > 0.5f,
             )
-            GlassCircle(onClick = { if (contentAlpha > 0.5f) onShare() }, modifier = Modifier.graphicsLayer { alpha = contentAlpha.coerceIn(0f, 1f) }, label = stringResource(R.string.common_share)) {
-                GlassIcon(LucideIcons.Share2, null, Modifier.size(19.dp))
+            val ready = { contentAlpha > 0.5f }
+            GlassCircle(
+                onClick = { if (ready()) (onOpen ?: onShare)() },
+                modifier = Modifier.graphicsLayer { alpha = contentAlpha.coerceIn(0f, 1f) },
+                onLongClick = if (onOpen != null) ({ if (ready()) onShare() }) else null,
+                label = stringResource(if (onOpen != null) R.string.viewer_open_another else R.string.common_share),
+            ) {
+                GlassIcon(if (onOpen != null) LucideIcons.FolderOpen else LucideIcons.Share2, null, Modifier.size(19.dp))
             }
             var moreAnchor by remember { mutableStateOf(Rect.Zero) }
             GlassCircle(
@@ -183,6 +197,18 @@ fun ViewerTopBar(
                     .graphicsLayer { alpha = if (moreHidden) 0f else contentAlpha.coerceIn(0f, 1f) },
             ) {
                 GlassIcon(LucideIcons.Ellipsis, null, Modifier.size(21.dp))
+            }
+            if (onTabs != null) GlassCircle(
+                onClick = { if (ready()) onTabs() },
+                label = stringResource(R.string.pdf_tabs),
+                modifier = Modifier.graphicsLayer { alpha = contentAlpha.coerceIn(0f, 1f) },
+            ) {
+                val ink = LocalGlassInk.current
+                Box(contentAlignment = Alignment.Center,
+                    modifier = Modifier.border(1.5.dp, ink, RoundedRectangle(5.dp))
+                        .padding(horizontal = 4.dp).height(20.dp).widthIn(min = 14.dp)) {
+                    Text(java.text.NumberFormat.getIntegerInstance().format(tabCount), style = ClearType.Caption, color = ink)
+                }
             }
         }
     }
@@ -374,7 +400,7 @@ fun QuickToolbar(
     }
     if (clear.clean) {
         Row(
-            Modifier.fillMaxWidth().height(BottomBarHeight).padding(horizontal = 12.dp, vertical = 4.dp)
+            Modifier.fillMaxWidth().screenColumn().height(BottomBarHeight).padding(horizontal = 12.dp, vertical = 4.dp)
                 .glassBar(RoundedRectangle(16.dp)).padding(4.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -392,7 +418,8 @@ fun QuickToolbar(
             }
         }
     } else Row(
-        Modifier.fillMaxWidth().height(BottomBarHeight).padding(horizontal = 12.dp, vertical = 8.dp),
+        // a phone's dock in the middle of a larger screen (#157), its tools not spread across it
+        Modifier.fillMaxWidth().screenColumn().height(BottomBarHeight).padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {

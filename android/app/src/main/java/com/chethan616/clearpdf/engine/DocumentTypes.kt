@@ -50,7 +50,7 @@ object DocumentTypes {
     val IMAGES = arrayOf("image/jpeg", "image/png")
 
     /** Mind maps saved as OPML outlines (by kyube. or a desktop outliner): they open as a map. */
-    val MIND_MAPS = arrayOf("text/x-opml", "application/x-opml")
+    val MIND_MAPS = arrayOf("text/x-opml", "application/x-opml", "application/vnd.excalidraw+json")
 
     /**
      * What the Open picker offers: everything the app opens, and files typed only as generic
@@ -67,7 +67,7 @@ object DocumentTypes {
     private val SHEET_EXTENSIONS = setOf("xlsx", "xlsm", "xltx", "xltm", "xlsb", "xls", "xlt", "ods", "csv", "tsv")
     private val TEXT_EXTENSIONS = setOf("txt", "md", "markdown")
     private val IMAGE_EXTENSIONS = setOf("jpg", "jpeg", "png")
-    private val MAP_EXTENSIONS = setOf("opml")
+    private val MAP_EXTENSIONS = setOf("opml", "excalidraw")
 
     /** The kinds a file list can be narrowed to (Files ▸ ⋯). */
     enum class Kind(val label: Int, val icon: androidx.compose.ui.graphics.vector.ImageVector, val short: Int = label) {
@@ -99,6 +99,9 @@ object DocumentTypes {
     /** A picture's name (.jpg, .jpeg, .png): it opens in the photo editor. */
     fun isImageName(name: String) = extension(name) in IMAGE_EXTENSIONS
 
+    /** A Markdown file's name (.md, .markdown): it opens as a note. */
+    fun isMarkdownName(name: String) = extension(name) == "md" || extension(name) == "markdown"
+
     /** A mind map's name (.opml). */
     fun isMindMapName(name: String) = extension(name) in MAP_EXTENSIONS
 
@@ -116,23 +119,36 @@ object DocumentTypes {
     fun title(name: String): String =
         if (keepsExtension(name)) name.substringBeforeLast('.') else name.removeSuffix(".pdf").removeSuffix(".PDF")
 
+    fun duplicateName(name: String): String {
+        val dot = name.lastIndexOf('.')
+        return if (dot > 0) name.substring(0, dot) + " copy" + name.substring(dot)
+        else "$name copy.pdf"
+    }
+
     /** The type to hand another app a file named [name] as. */
     fun mimeOf(name: String): String = when (extension(name)) {
         "docx" -> WORD[0]
         "dotx" -> WORD[1]
         "docm" -> WORD[2]
+        "dotm" -> "application/vnd.ms-word.template.macroEnabled.12"
         "doc", "dot" -> "application/msword"
-        "odt", "ott" -> "application/vnd.oasis.opendocument.text"
+        "odt" -> "application/vnd.oasis.opendocument.text"
+        "ott" -> "application/vnd.oasis.opendocument.text-template"
         "rtf" -> "application/rtf"
-        "pptx", "pptm" -> SLIDES[0]
-        "ppsx", "ppsm" -> SLIDES[1]
-        "potx", "potm" -> SLIDES[2]
+        "pptx" -> SLIDES[0]
+        "pptm" -> SLIDES[3]
+        "ppsx" -> SLIDES[1]
+        "ppsm" -> "application/vnd.ms-powerpoint.slideshow.macroEnabled.12"
+        "potx" -> SLIDES[2]
+        "potm" -> "application/vnd.ms-powerpoint.template.macroEnabled.12"
         "ppt", "pps", "pot" -> "application/vnd.ms-powerpoint"
         "xls", "xlt" -> "application/vnd.ms-excel"
-        "xlsx", "xltx" -> SHEETS[0]
-        "xlsm", "xltm" -> SHEETS[2]
+        "xlsx" -> SHEETS[0]
+        "xltx" -> SHEETS[1]
+        "xlsm" -> SHEETS[2]
+        "xltm" -> "application/vnd.ms-excel.template.macroEnabled.12"
         "xlsb" -> SHEETS[3]
-        "ods" -> SHEETS[4]
+        "ods" -> SHEETS[5]
         "csv" -> "text/csv"
         "tsv" -> "text/tab-separated-values"
         "txt" -> "text/plain"
@@ -140,6 +156,7 @@ object DocumentTypes {
         "jpg", "jpeg" -> "image/jpeg"
         "png" -> "image/png"
         "opml" -> MIND_MAPS[0]
+        "excalidraw" -> MIND_MAPS[2]
         else -> PDF
     }
 }

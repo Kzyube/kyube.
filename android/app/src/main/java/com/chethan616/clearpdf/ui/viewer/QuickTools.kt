@@ -80,6 +80,7 @@ enum class QuickTool(val id: String, @StringRes val label: Int, @StringRes val t
     Highlight("highlight", R.string.common_tool_highlight, R.string.common_tool_highlight, LucideIcons.Highlighter, ToolHues.text, subTools = true),
     Draw("draw", R.string.common_tool_draw, R.string.common_tool_draw, LucideIcons.PenLine, ToolHues.sign),
     FillSign("fillsign", R.string.common_tool_fill_sign, R.string.common_tool_fill_sign, LucideIcons.Signature, ToolHues.sign, subTools = true),
+    CopyImage("copyImage", R.string.copy_as_image, R.string.copy_as_image, LucideIcons.Copy, ToolHues.export),
     Export("export", R.string.common_tool_export, R.string.common_tool_export, LucideIcons.FileOutput, ToolHues.export),
     Combine("combine", R.string.toolbar_label_combine, R.string.common_tool_combine, LucideIcons.Combine, ToolHues.combine),
     Compress("compress", R.string.toolbar_label_compress, R.string.common_tool_compress, LucideIcons.FileArchive, ToolHues.compress),
@@ -91,6 +92,7 @@ enum class QuickTool(val id: String, @StringRes val label: Int, @StringRes val t
     Text("text", R.string.toolbar_label_add_text, R.string.toolbar_tool_text, LucideIcons.Type, ToolHues.text),
     Scan("scan", R.string.common_tool_scan, R.string.common_tool_scan, LucideIcons.Camera, ToolHues.scan),
     ReadAloud("readaloud", R.string.common_tool_read_aloud, R.string.common_tool_read_aloud, LucideIcons.Volume2, ToolHues.read),
+    Measure("measure", R.string.measure_tool, R.string.measure_tool, LucideIcons.Ruler, ToolHues.crop, subTools = true),
 
     // office documents' own tools (their engines: WordCraft, DeckCraft)
     Present("present", R.string.office_present, R.string.office_present, LucideIcons.Presentation, ToolHues.read),
@@ -166,6 +168,13 @@ fun AppViewModel.runQuickTool(doc: OpenDocument, tool: QuickTool) {
         QuickTool.Draw -> enterTool(doc, ViewerTool.Draw)
         QuickTool.FillSign -> enterTool(doc, ViewerTool.FillSign)
         QuickTool.Text -> enterTool(doc, ViewerTool.Text)
+        QuickTool.CopyImage -> {
+            if (!doc.info.allowsCopying) return tell(com.chethan616.clearpdf.text(R.string.msg_copy_not_allowed))
+            organizing = false
+            imageExport = null
+            doc.pickingImagesToCopy = true
+            doc.controller.pagesOpen = true
+        }
         QuickTool.Export -> openExport(doc)
         QuickTool.Combine -> openCombine(doc)
         QuickTool.Compress -> openCompress(doc)
@@ -179,6 +188,7 @@ fun AppViewModel.runQuickTool(doc: OpenDocument, tool: QuickTool) {
         QuickTool.Create -> openCreate()
         QuickTool.Scan -> startScan()
         QuickTool.ReadAloud -> startReadAloud(doc)
+        QuickTool.Measure -> enterTool(doc, ViewerTool.Measure)
         QuickTool.Present -> presenting = doc
         QuickTool.ExportPdf -> exportOffice(doc, "pdf")
         QuickTool.SaveAs -> doc.controller.sheet = ViewerSheet.SaveAs
