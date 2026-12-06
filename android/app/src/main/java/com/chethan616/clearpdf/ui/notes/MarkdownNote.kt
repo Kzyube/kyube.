@@ -253,7 +253,6 @@ internal fun MarkdownScreen(vm: AppViewModel, md: OpenedMarkdown) {
     val folder = md.folder
     val ink = c.ink
     Box(Modifier.fillMaxSize()) {
-        ReadingVeil()
         LazyColumn(
             Modifier.fillMaxSize().screenColumn().imePadding(),
             contentPadding = PaddingValues(start = 24.dp, end = 24.dp, bottom = 160.dp),

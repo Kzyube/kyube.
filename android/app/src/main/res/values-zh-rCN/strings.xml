@@ -1852,5 +1852,8 @@
     <string name="quick_todo_tile_already">待办图块已在快捷设置中</string>
     <string name="settings_home_shortcut">主页快捷方式</string>
     <string name="home_scan_qr">扫描二维码</string>
+    <string name="pages_copy_image">复制图片</string>
     <string name="copy_as_image">复制为图片</string>
+    <string name="select_multiple_pages">多选</string>
+    <string name="copy_images_count">复制 %1$d 张图片</string>
 </resources>

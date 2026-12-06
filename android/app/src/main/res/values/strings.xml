@@ -1888,5 +1888,8 @@
     <string name="export_highlight_md">Markdown (.md)</string>
     <string name="export_highlight_txt">Plain text (.txt)</string>
     <string name="export_highlights_empty">No highlighted or underlined text could be extracted.</string>
+    <string name="pages_copy_image">Copy image</string>
     <string name="copy_as_image">Copy as image</string>
+    <string name="select_multiple_pages">Select multiple</string>
+    <string name="copy_images_count">Copy %1$d images</string>
 </resources>
