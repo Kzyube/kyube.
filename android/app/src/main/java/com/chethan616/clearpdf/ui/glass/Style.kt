@@ -146,6 +146,14 @@ object GlassSettings {
     var adaptive: Boolean by mutableStateOf(false)
         private set
 
+    var reduceTransparency by mutableStateOf(false)
+        private set
+
+    fun updateReduceTransparency(context: Context, enabled: Boolean) {
+        reduceTransparency = enabled
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean("reduceTransparency", enabled).apply()
+    }
+
     fun updateAdaptive(context: Context, on: Boolean) {
         adaptive = on
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean("adaptive", on).apply()
@@ -174,6 +182,7 @@ object GlassSettings {
         }
         haptics = p.getBoolean("haptics", true)
         adaptive = p.getBoolean("adaptive", false)
+        reduceTransparency = p.getBoolean("reduceTransparency", false)
         wallpaper = runCatching { Wallpaper.valueOf(p.getString("wallpaper", null) ?: "Aurora") }.getOrDefault(Wallpaper.Aurora)
         if (wallpaper == Wallpaper.Custom) loadCustom(context)
         if (wallpaper == Wallpaper.Custom && customWallpaper == null) wallpaper = Wallpaper.Aurora

@@ -181,6 +181,10 @@ private fun SettingsRoot(vm: AppViewModel, openHomeCategories: () -> Unit, openL
                     com.chethan616.clearpdf.ui.theme.AppFont.system = enabled
                     context.getSharedPreferences("app", 0).edit().putBoolean("systemFont", enabled).apply()
                 }
+                if (!vm.cleanAppearance) ToggleRow(
+                    LucideIcons.Contrast, Candy.Sky, stringResource(R.string.settings_reduce_transparency),
+                    stringResource(R.string.settings_reduce_transparency_detail), GlassSettings.reduceTransparency,
+                ) { GlassSettings.updateReduceTransparency(context, it) }
                 // the To-do tile: the quick to-do panel over any screen, without the launcher's flash
                 if (com.chethan616.clearpdf.todo.QuickTodoTile.canAsk) SettingRow(
                     LucideIcons.ListChecks, Candy.Mint, stringResource(R.string.quick_todo_add_tile),

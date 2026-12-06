@@ -184,7 +184,7 @@ fun ProvideScreenInk(enabled: Boolean = true, content: @Composable () -> Unit) {
     val view = LocalView.current
     val window = remember(view) { view.context.findActivity()?.window }
     val sampler = remember { ScreenInkSampler() }
-    val runs = enabled && !clear.clean && above == null && window != null
+    val runs = enabled && !(clear.clean || GlassSettings.reduceTransparency) && above == null && window != null
     if (runs && window != null) LaunchedEffect(window, view) { sampler.run(window, view) }
     CompositionLocalProvider(LocalScreenInk provides (above ?: if (runs) sampler else null), content = content)
 }
@@ -308,5 +308,5 @@ private tailrec fun Context.findActivity(): Activity? = when (this) {
  */
 @Composable
 fun rememberGlassInk(fallback: Color): InkProbe =
-    if (clear.clean) InkProbe(Modifier, clear.ink)
+    if (clear.clean || GlassSettings.reduceTransparency) InkProbe(Modifier, clear.ink)
     else if (LocalScreenInk.current != null) rememberAdaptiveInk(fallback) else remember(fallback) { InkProbe(Modifier, fallback) }

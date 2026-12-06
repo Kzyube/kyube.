@@ -82,7 +82,7 @@ private fun Modifier.glassControl(
     aroundOut: ((SurroundLuminance?) -> Unit)? = null,
 ): Modifier {
     val backdrop = LocalBackdrop.current
-    if (clear.clean) {
+    if (clear.clean || GlassSettings.reduceTransparency) {
         val panel = clear.solidPanel
         return clip(shape).drawBehind {
             val accent = tintAt?.invoke() ?: tint
@@ -210,7 +210,7 @@ fun Modifier.typingLayer(): Modifier = graphicsLayer {}
  */
 @Composable
 fun Modifier.glassBar(shape: Shape = ChromeCapsule, surface: Color = Color.Unspecified, blur: Dp = 2.dp): Modifier {
-    if (clear.clean) {
+    if (clear.clean || GlassSettings.reduceTransparency) {
         val panel = clear.solidPanel
         return clip(shape).background(if (surface.isSpecified) surface.compositeOver(panel) else panel)
     }

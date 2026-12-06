@@ -1739,4 +1739,6 @@
     <string name="pdf_tabs">PDF ouverts</string>
     <string name="pdf_open_tab">Ouvrir un autre PDF</string>
     <string name="pdf_tab_requires_pdf">Choisissez un fichier PDF.</string>
+    <string name="settings_reduce_transparency">Réduire la transparence</string>
+    <string name="settings_reduce_transparency_detail">Le verre et les barres flottantes deviennent opaques, rien ne transparaît</string>
 </resources>
