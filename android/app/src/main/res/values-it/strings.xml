@@ -1842,4 +1842,7 @@
     <string name="copy_as_image">Copia come immagine</string>
     <string name="select_multiple_pages">Selezione multipla</string>
     <string name="copy_images_count">Copia immagini (%1$d)</string>
+    <string name="pdf_tabs">PDF aperti</string>
+    <string name="pdf_open_tab">Apri un altro PDF</string>
+    <string name="pdf_tab_requires_pdf">Scegli un file PDF.</string>
 </resources>

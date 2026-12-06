@@ -1479,4 +1479,7 @@
     <string name="copy_as_image">Копировать как изображение</string>
     <string name="select_multiple_pages">Выбрать несколько</string>
     <string name="copy_images_count">Копировать изображения (%1$d)</string>
+    <string name="pdf_tabs">Открытые PDF</string>
+    <string name="pdf_open_tab">Открыть другой PDF</string>
+    <string name="pdf_tab_requires_pdf">Выберите файл PDF.</string>
 </resources>

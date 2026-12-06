@@ -1521,4 +1521,7 @@
     <string name="copy_as_image">نسخ كصورة</string>
     <string name="select_multiple_pages">تحديد عدة صفحات</string>
     <string name="copy_images_count">نسخ الصور (%1$d)</string>
+    <string name="pdf_tabs">ملفات PDF المفتوحة</string>
+    <string name="pdf_open_tab">فتح ملف PDF آخر</string>
+    <string name="pdf_tab_requires_pdf">اختر ملف PDF.</string>
 </resources>
