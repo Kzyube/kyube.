@@ -1867,4 +1867,24 @@
     <string name="settings_reduce_transparency_detail">玻璃与浮动栏变为不透明，不透出任何内容</string>
     <string name="settings_system_font">系统字体</string>
     <string name="settings_system_font_body">使用手机自带字体代替 Outfit</string>
+    <string name="home_about_note">新建笔记</string>
+    <string name="home_about_list">创建清单</string>
+    <string name="home_about_ocr">让扫描页中的文字可以搜索和选取</string>
+    <string name="home_about_qr_scanner">用相机离线扫描二维码</string>
+    <string name="app_style_clean">简洁</string>
+    <string name="app_style_glass_detail">默认 · 半透明表面</string>
+    <string name="app_style_clean_detail">不透明表面</string>
+    <string name="files_menu_sort">排序</string>
+    <string name="files_menu_reverse">反向排序</string>
+    <string name="files_menu_type">文件类型</string>
+    <string name="fill_tab_type">键入</string>
+    <string name="fill_type_name">输入姓名</string>
+    <string name="fill_style_script">手写体</string>
+    <string name="fill_style_classic">经典</string>
+    <string name="fill_style_modern">现代</string>
+    <string name="export_highlights">导出高亮内容</string>
+    <string name="export_highlight_notes">包含附注</string>
+    <string name="export_highlight_md">Markdown (.md)</string>
+    <string name="export_highlight_txt">纯文本 (.txt)</string>
+    <string name="export_highlights_empty">未能提取高亮或带下划线的文字。</string>
 </resources>
