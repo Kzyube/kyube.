@@ -1437,6 +1437,10 @@
     <string name="copy_as_image">Copiar como imagem</string>
     <string name="select_multiple_pages">Selecionar várias</string>
     <string name="copy_images_count">Copiar imagens (%1$d)</string>
+    <string name="ocr_language">Idioma do reconhecimento de texto</string>
+    <string name="ocr_import_model">Importar ficheiro de idioma</string>
+    <string name="ocr_remove_model">Remover %1$s</string>
+    <string name="ocr_import_hint">Selecione srp.traineddata ou srp_latn.traineddata na coleção oficial tessdata_fast do Tesseract.</string>
     <string name="pdf_tabs">PDFs abertos</string>
     <string name="pdf_open_tab">Abrir outro PDF</string>
     <string name="pdf_tab_requires_pdf">Escolha um ficheiro PDF.</string>
