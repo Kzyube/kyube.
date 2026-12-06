@@ -162,7 +162,7 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
 
     fun refreshRecents() {
         viewModelScope.launch {
-            val open = windows.flatMap { window -> window.openDocuments.mapNotNull { it.source?.toString() } }
+            val open = windows.flatMap { window -> window.occupiedUris().map(Uri::toString) }
             recentList = withContext(Dispatchers.IO) {
                 recents.list().also { list ->
                     // copies of documents that left Recent go too (#42), unless a folder keeps the document (#192)
@@ -215,10 +215,15 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
         super.onCleared()
     }
 
+    private var openingUri: Uri? = null
+
+    private fun occupiedUris(): List<Uri> = openDocuments.mapNotNull { it.source } +
+        listOfNotNull(openingUri, passwordRequest?.uri, editingMarkdown?.uri, editingImage?.uri, previewingMap?.uri)
+
     /** Whether [uri] is the document open in another window. */
     fun openElsewhere(uri: Uri): Boolean {
         return windows.any { window ->
-            window !== this && (window.openDocuments.any { it.source == uri } || window.editingMarkdown?.uri == uri)
+            window !== this && uri in window.occupiedUris()
         }
     }
 
@@ -263,6 +268,7 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
         }
         // open in another window already (#152): both would edit the one working copy
         if (openElsewhere(uri)) return tell(text(R.string.msg_open_in_other_window))
+        openingUri = uri
         otherAppUri = uri.takeIf { fromOtherApp }
         // from Quick Preview the desk never shows: a plain ground until the document rises over it
         if (fromPreview) expandingPreview = true
@@ -276,6 +282,8 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
         viewModelScope.launch {
             val eng = engine ?: application.engine.await().getOrNull() ?: run {
                 opening = false
+                openingUri = null
+                expandingPreview = false
                 return@launch tell(engineProblem ?: text(R.string.msg_engine_not_started))
             }
             try {
@@ -313,6 +321,7 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
             } catch (e: Exception) {
                 tell(e.userMessage)
             } finally {
+                openingUri = null
                 opening = false
                 // a document that didn't open (or asked for its password) shows the desk after all
                 if (document == null) expandingPreview = false
@@ -341,11 +350,13 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
             return
         }
         val eng = engine ?: return
+        opening = true
+        openingUri = req.uri
         viewModelScope.launch {
-            opening = true
             try {
                 openFile(eng, req.uri, req.file, password, asTab = req.asTab)
             } finally {
+                openingUri = null
                 opening = false
             }
         }
