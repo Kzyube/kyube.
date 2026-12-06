@@ -1865,6 +1865,12 @@
         <item quantity="one">%1$d item</item>
         <item quantity="other">%1$d items</item>
     </plurals>
+    <string name="quick_todo_name">Quick to-do</string>
+    <string name="quick_todo_long">Quick to-do list</string>
+    <string name="quick_todo_tile">To-do</string>
+    <string name="quick_todo_new_list">New list</string>
+    <string name="quick_todo_bucket_list">Bucket list</string>
+    <string name="quick_todo_delete_item">Delete item</string>
     <string name="quick_todo_add_tile">To-do tile in Quick Settings</string>
     <string name="quick_todo_tile_added">To-do tile added. Swipe down to open your list over any screen</string>
     <string name="quick_todo_tile_already">The To-do tile is already in Quick Settings</string>

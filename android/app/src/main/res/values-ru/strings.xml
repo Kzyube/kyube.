@@ -1462,6 +1462,12 @@
         <item quantity="many">%1$d элементов</item>
         <item quantity="other">%1$d элемента</item>
     </plurals>
+    <string name="quick_todo_name">Быстрые задачи</string>
+    <string name="quick_todo_long">Быстрый список дел</string>
+    <string name="quick_todo_tile">Задачи</string>
+    <string name="quick_todo_new_list">Новый список</string>
+    <string name="quick_todo_bucket_list">Список желаний</string>
+    <string name="quick_todo_delete_item">Удалить пункт</string>
     <string name="quick_todo_add_tile">Плитка «Задачи» в быстрых настройках</string>
     <string name="quick_todo_tile_added">Плитка «Задачи» добавлена. Проведите вниз, чтобы открыть список поверх любого экрана</string>
     <string name="quick_todo_tile_already">Плитка «Задачи» уже есть в быстрых настройках</string>

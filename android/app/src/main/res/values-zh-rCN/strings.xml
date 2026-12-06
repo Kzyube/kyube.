@@ -1839,6 +1839,12 @@
         <item quantity="one">%1$d 项</item>
         <item quantity="other">%1$d 项</item>
     </plurals>
+    <string name="quick_todo_name">快速待办</string>
+    <string name="quick_todo_long">快速待办清单</string>
+    <string name="quick_todo_tile">待办</string>
+    <string name="quick_todo_new_list">新建清单</string>
+    <string name="quick_todo_bucket_list">愿望清单</string>
+    <string name="quick_todo_delete_item">删除事项</string>
     <string name="quick_todo_add_tile">快捷设置中的待办图块</string>
     <string name="quick_todo_tile_added">已添加待办图块。下拉即可在任意界面上打开你的清单</string>
     <string name="quick_todo_tile_already">待办图块已在快捷设置中</string>

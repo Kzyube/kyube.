@@ -161,6 +161,16 @@ private fun SettingsRoot(vm: AppViewModel, openHomeCategories: () -> Unit, openL
             Panel {
                 ThemePicker(vm.theme) { vm.setThemeChoice(it) }
                 AppearancePicker(vm.cleanAppearance, vm::updateCleanAppearance)
+                // the To-do tile: the quick to-do panel over any screen, without the launcher's flash
+                if (com.chethan616.clearpdf.todo.QuickTodoTile.canAsk) SettingRow(
+                    LucideIcons.ListChecks, Candy.Mint, stringResource(R.string.quick_todo_add_tile),
+                    {
+                        com.chethan616.clearpdf.todo.QuickTodoTile.requestAdd(context) { added, already ->
+                            if (added) vm.tell(context.getString(R.string.quick_todo_tile_added))
+                            else if (already) vm.tell(context.getString(R.string.quick_todo_tile_already))
+                        }
+                    },
+                )
                 SettingRow(
                     vm.homeShortcut.icon, Candy.Sky, stringResource(R.string.settings_home_shortcut),
                     { choosingShortcut = true }, value = stringResource(vm.homeShortcut.label), chevron = true,

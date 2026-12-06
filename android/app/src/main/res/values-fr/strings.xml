@@ -1715,6 +1715,12 @@
         <item quantity="one">%1$d élément</item>
         <item quantity="other">%1$d éléments</item>
     </plurals>
+    <string name="quick_todo_name">À faire rapide</string>
+    <string name="quick_todo_long">Liste de tâches rapide</string>
+    <string name="quick_todo_tile">À faire</string>
+    <string name="quick_todo_new_list">Nouvelle liste</string>
+    <string name="quick_todo_bucket_list">Liste de rêves</string>
+    <string name="quick_todo_delete_item">Supprimer l\'élément</string>
     <string name="quick_todo_add_tile">Vignette À faire dans les Réglages rapides</string>
     <string name="quick_todo_tile_added">Vignette À faire ajoutée. Balayez vers le bas pour ouvrir votre liste par-dessus n\'importe quel écran</string>
     <string name="quick_todo_tile_already">La vignette À faire est déjà dans les Réglages rapides</string>
