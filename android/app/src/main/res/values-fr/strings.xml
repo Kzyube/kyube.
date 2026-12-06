@@ -1512,4 +1512,12 @@
     <string name="app_style_clean_detail">Surfaces opaques</string>
     <string name="qr_scanner">Scanner QR</string>
     <string name="qr_scan_prompt">Pointez la caméra vers un code QR</string>
+    <string name="home_category_move_up">Monter</string>
+    <string name="home_category_move_down">Descendre</string>
+    <string name="viewer_open_another">Ouvrir un autre fichier</string>
+    <string name="quick_todo_add_tile">Vignette À faire dans les Réglages rapides</string>
+    <string name="quick_todo_tile_added">Vignette À faire ajoutée. Balayez vers le bas pour ouvrir votre liste par-dessus n\'importe quel écran</string>
+    <string name="quick_todo_tile_already">La vignette À faire est déjà dans les Réglages rapides</string>
+    <string name="settings_home_shortcut">Raccourci d’accueil</string>
+    <string name="copy_as_image">Copier comme image</string>
 </resources>

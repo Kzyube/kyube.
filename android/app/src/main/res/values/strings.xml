@@ -180,6 +180,10 @@
     <string name="tool_pdf_to_text">PDF to text</string>
     <string name="home_about_pdf_to_text">Save the text of a PDF as a plain text file</string>
     <string name="home_about_find_fields">Turn the blanks of a drawn form into fields to fill</string>
+    <string name="home_about_note">Write a new note</string>
+    <string name="home_about_list">Start a checklist</string>
+    <string name="home_about_ocr">Make scanned pages searchable and selectable</string>
+    <string name="home_about_qr_scanner">Scan a QR code with your camera, offline</string>
     <string name="home_about_unlock">Save a copy of a protected PDF that opens without its password</string>
     <string name="msg_no_password">This PDF has no password to remove</string>
 
@@ -1690,4 +1694,13 @@
     <string name="app_style_clean_detail">Solid surfaces</string>
     <string name="qr_scanner">QR Scanner</string>
     <string name="qr_scan_prompt">Point the camera at a QR code</string>
+    <string name="app_language_simplified_chinese" translatable="false">简体中文</string>
+    <string name="home_category_move_up">Move up</string>
+    <string name="home_category_move_down">Move down</string>
+    <string name="viewer_open_another">Open another file</string>
+    <string name="quick_todo_add_tile">To-do tile in Quick Settings</string>
+    <string name="quick_todo_tile_added">To-do tile added. Swipe down to open your list over any screen</string>
+    <string name="quick_todo_tile_already">The To-do tile is already in Quick Settings</string>
+    <string name="settings_home_shortcut">Home shortcut</string>
+    <string name="copy_as_image">Copy as image</string>
 </resources>

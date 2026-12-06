@@ -1631,4 +1631,12 @@
     <string name="app_style_clean_detail">Deckende Flächen</string>
     <string name="qr_scanner">QR-Scanner</string>
     <string name="qr_scan_prompt">Richte die Kamera auf einen QR-Code</string>
+    <string name="home_category_move_up">Nach oben</string>
+    <string name="home_category_move_down">Nach unten</string>
+    <string name="viewer_open_another">Andere Datei öffnen</string>
+    <string name="quick_todo_add_tile">To-do-Kachel in den Schnelleinstellungen</string>
+    <string name="quick_todo_tile_added">To-do-Kachel hinzugefügt. Wische nach unten, um deine Liste über jedem Bildschirm zu öffnen</string>
+    <string name="quick_todo_tile_already">Die To-do-Kachel ist schon in den Schnelleinstellungen</string>
+    <string name="settings_home_shortcut">Startseiten-Verknüpfung</string>
+    <string name="copy_as_image">Als Bild kopieren</string>
 </resources>

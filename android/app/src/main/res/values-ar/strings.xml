@@ -1289,4 +1289,12 @@
     <string name="app_style_clean_detail">أسطح معتمة</string>
     <string name="qr_scanner">ماسح رموز QR</string>
     <string name="qr_scan_prompt">وجّه الكاميرا نحو رمز QR</string>
+    <string name="home_category_move_up">نقل لأعلى</string>
+    <string name="home_category_move_down">نقل لأسفل</string>
+    <string name="viewer_open_another">فتح ملف آخر</string>
+    <string name="quick_todo_add_tile">مربع المهام في الإعدادات السريعة</string>
+    <string name="quick_todo_tile_added">أُضيف مربع المهام. اسحب للأسفل لفتح قائمتك فوق أي شاشة</string>
+    <string name="quick_todo_tile_already">مربع المهام موجود بالفعل في الإعدادات السريعة</string>
+    <string name="settings_home_shortcut">اختصار الشاشة الرئيسية</string>
+    <string name="copy_as_image">نسخ كصورة</string>
 </resources>

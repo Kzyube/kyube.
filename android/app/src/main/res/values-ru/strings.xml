@@ -1250,4 +1250,12 @@
     <string name="app_style_clean_detail">Непрозрачные панели</string>
     <string name="qr_scanner">QR-сканер</string>
     <string name="qr_scan_prompt">Наведите камеру на QR-код</string>
+    <string name="home_category_move_up">Выше</string>
+    <string name="home_category_move_down">Ниже</string>
+    <string name="viewer_open_another">Открыть другой файл</string>
+    <string name="quick_todo_add_tile">Плитка «Задачи» в быстрых настройках</string>
+    <string name="quick_todo_tile_added">Плитка «Задачи» добавлена. Проведите вниз, чтобы открыть список поверх любого экрана</string>
+    <string name="quick_todo_tile_already">Плитка «Задачи» уже есть в быстрых настройках</string>
+    <string name="settings_home_shortcut">Ярлык на главном экране</string>
+    <string name="copy_as_image">Копировать как изображение</string>
 </resources>

@@ -1217,4 +1217,12 @@
     <string name="app_style_clean_detail">Superfícies opacas</string>
     <string name="qr_scanner">Leitor de QR</string>
     <string name="qr_scan_prompt">Aponte a câmera para um código QR</string>
+    <string name="home_category_move_up">Mover para cima</string>
+    <string name="home_category_move_down">Mover para baixo</string>
+    <string name="viewer_open_another">Abrir outro arquivo</string>
+    <string name="quick_todo_add_tile">Bloco Tarefas nas Configurações rápidas</string>
+    <string name="quick_todo_tile_added">Bloco Tarefas adicionado. Deslize para baixo para abrir sua lista sobre qualquer tela</string>
+    <string name="quick_todo_tile_already">O bloco Tarefas já está nas Configurações rápidas</string>
+    <string name="settings_home_shortcut">Atalho da tela inicial</string>
+    <string name="copy_as_image">Copiar como imagem</string>
 </resources>
