@@ -1,6 +1,7 @@
 package com.chethan616.clearpdf.ui
 
 import android.app.ActivityManager
+import com.chethan616.clearpdf.ui.home.HomeShortcut
 import com.chethan616.clearpdf.ui.home.FileTool
 import com.chethan616.clearpdf.ui.viewer.FillElement
 import androidx.compose.ui.graphics.asAndroidBitmap
@@ -3455,6 +3456,16 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
     /** Files other apps open show in Quick Preview's floating card first (else straight in the viewer). */
     var quickPreview by mutableStateOf(appPrefs.getBoolean("quickPreview", true))
         private set
+
+    var homeShortcut by mutableStateOf(appPrefs.getString("homeShortcut", null).let { saved ->
+        HomeShortcut.entries.firstOrNull { it.name == saved } ?: HomeShortcut.Voice
+    })
+        private set
+
+    fun updateHomeShortcut(shortcut: HomeShortcut) {
+        homeShortcut = shortcut
+        appPrefs.edit().putString("homeShortcut", shortcut.name).apply()
+    }
 
     /**
      * Settings ▸ Home categories (#134): the desk's chips after All, in the order they are set, each

@@ -1719,5 +1719,6 @@
     <string name="quick_todo_tile_added">Vignette À faire ajoutée. Balayez vers le bas pour ouvrir votre liste par-dessus n\'importe quel écran</string>
     <string name="quick_todo_tile_already">La vignette À faire est déjà dans les Réglages rapides</string>
     <string name="settings_home_shortcut">Raccourci d’accueil</string>
+    <string name="home_scan_qr">Scanner un QR code</string>
     <string name="copy_as_image">Copier comme image</string>
 </resources>

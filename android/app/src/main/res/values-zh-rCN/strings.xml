@@ -1843,5 +1843,6 @@
     <string name="quick_todo_tile_added">已添加待办图块。下拉即可在任意界面上打开你的清单</string>
     <string name="quick_todo_tile_already">待办图块已在快捷设置中</string>
     <string name="settings_home_shortcut">主页快捷方式</string>
+    <string name="home_scan_qr">扫描二维码</string>
     <string name="copy_as_image">复制为图片</string>
 </resources>

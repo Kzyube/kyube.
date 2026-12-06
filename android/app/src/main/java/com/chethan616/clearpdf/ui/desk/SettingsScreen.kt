@@ -143,6 +143,7 @@ private fun SettingsRoot(vm: AppViewModel, openHomeCategories: () -> Unit, openL
     val uri = LocalUriHandler.current
     var leaving by remember { mutableStateOf<String?>(null) }
     var naming by remember { mutableStateOf(false) }
+    var choosingShortcut by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     var authorDialog by remember { mutableStateOf(false) }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 32.dp)) {
         item { Spacer(Modifier.windowInsetsTopHeight(WindowInsets.statusBars)) }
@@ -160,6 +161,10 @@ private fun SettingsRoot(vm: AppViewModel, openHomeCategories: () -> Unit, openL
             Panel {
                 ThemePicker(vm.theme) { vm.setThemeChoice(it) }
                 AppearancePicker(vm.cleanAppearance, vm::updateCleanAppearance)
+                SettingRow(
+                    vm.homeShortcut.icon, Candy.Sky, stringResource(R.string.settings_home_shortcut),
+                    { choosingShortcut = true }, value = stringResource(vm.homeShortcut.label), chevron = true,
+                )
                 // which chips the desk shows, and in what order (#134)
                 SettingRow(
                     LucideIcons.PanelsTopLeft, Candy.Tangerine, stringResource(R.string.settings_home_categories), openHomeCategories,
@@ -219,6 +224,17 @@ private fun SettingsRoot(vm: AppViewModel, openHomeCategories: () -> Unit, openL
         }
         item(key = "credits") { AppFooter(vm) }
         item { Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.navigationBars)) }
+    }
+    if (choosingShortcut) {
+        com.chethan616.clearpdf.ui.PdfSheet(onDismiss = { choosingShortcut = false }) {
+            com.chethan616.clearpdf.ui.SheetTitle(stringResource(R.string.settings_home_shortcut))
+            com.chethan616.clearpdf.ui.home.HomeShortcut.entries.forEach { shortcut ->
+                com.chethan616.clearpdf.ui.SheetRow(shortcut.icon, stringResource(shortcut.label), onClick = {
+                    vm.updateHomeShortcut(shortcut)
+                    choosingShortcut = false
+                }, checked = shortcut == vm.homeShortcut)
+            }
+        }
     }
     if (naming) {
         var name by remember { mutableStateOf(vm.ownerName) }

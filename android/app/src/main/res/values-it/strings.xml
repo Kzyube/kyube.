@@ -1829,5 +1829,6 @@
     <string name="quick_todo_tile_added">Riquadro Da fare aggiunto. Scorri verso il basso per aprire la tua lista sopra qualsiasi schermata</string>
     <string name="quick_todo_tile_already">Il riquadro Da fare è già nelle Impostazioni rapide</string>
     <string name="settings_home_shortcut">Scorciatoia nella schermata Home</string>
+    <string name="home_scan_qr">Scansiona codice QR</string>
     <string name="copy_as_image">Copia come immagine</string>
 </resources>
