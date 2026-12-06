@@ -1119,6 +1119,9 @@
     <string name="photo_shape_original">الأصل</string>
     <string name="photo_mirror">عكس</string>
     <string name="photo_font_sample">Aa</string>
+    <string name="photo_font_choose">الخط</string>
+    <string name="photo_font_add">إضافة خط…</string>
+    <string name="photo_font_unusable">هذا الملف ليس خطًا يمكن لـ kyube. استخدامه</string>
     <string name="photo_not_saved">تعذّر حفظ الصورة.</string>
     <string name="msg_busy_removing_password">جارٍ إزالة كلمة المرور…</string>
     <string name="msg_unlock_failed">لا يمكن إزالة حماية هذا الملف</string>

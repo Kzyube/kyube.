@@ -1054,6 +1054,9 @@
     <string name="photo_shape_original">Original</string>
     <string name="photo_mirror">Espelhar</string>
     <string name="photo_font_sample">Aa</string>
+    <string name="photo_font_choose">Tipo de letra</string>
+    <string name="photo_font_add">Adicionar um tipo de letra…</string>
+    <string name="photo_font_unusable">Esse ficheiro não é um tipo de letra que o kyube. possa usar</string>
     <string name="photo_not_saved">Não foi possível guardar a imagem.</string>
     <string name="msg_busy_removing_password">A remover a palavra-passe…</string>
     <string name="msg_unlock_failed">Não é possível remover a proteção deste ficheiro</string>

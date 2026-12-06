@@ -1469,6 +1469,9 @@
     <string name="photo_shape_original">Original</string>
     <string name="photo_mirror">Spiegeln</string>
     <string name="photo_font_sample">Aa</string>
+    <string name="photo_font_choose">Schrift</string>
+    <string name="photo_font_add">Schrift hinzufügen…</string>
+    <string name="photo_font_unusable">Diese Datei ist keine Schrift, die kyube. verwenden kann</string>
     <string name="photo_not_saved">Das Bild konnte nicht gespeichert werden.</string>
     <string name="msg_busy_removing_password">Passwort wird entfernt…</string>
     <string name="msg_unlock_failed">Der Schutz dieser Datei kann nicht entfernt werden</string>

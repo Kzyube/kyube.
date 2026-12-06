@@ -1349,6 +1349,9 @@
     <string name="photo_shape_original">Original</string>
     <string name="photo_mirror">Miroir</string>
     <string name="photo_font_sample">Aa</string>
+    <string name="photo_font_choose">Police</string>
+    <string name="photo_font_add">Ajouter une police…</string>
+    <string name="photo_font_unusable">Ce fichier n\'est pas une police qu\'kyube. peut utiliser</string>
     <string name="photo_not_saved">L\'image n\'a pas pu être enregistrée.</string>
     <string name="msg_busy_removing_password">Retrait du mot de passe…</string>
     <string name="msg_unlock_failed">La protection de ce fichier ne peut pas être retirée</string>

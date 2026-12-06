@@ -1084,6 +1084,9 @@
     <string name="photo_shape_original">Оригинал</string>
     <string name="photo_mirror">Отразить</string>
     <string name="photo_font_sample">Aa</string>
+    <string name="photo_font_choose">Шрифт</string>
+    <string name="photo_font_add">Добавить шрифт…</string>
+    <string name="photo_font_unusable">Этот файл не является шрифтом, который может использовать kyube.</string>
     <string name="photo_not_saved">Не удалось сохранить изображение.</string>
     <string name="msg_busy_removing_password">Снятие пароля…</string>
     <string name="msg_unlock_failed">Защиту этого файла снять нельзя</string>
