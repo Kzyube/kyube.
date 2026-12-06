@@ -421,7 +421,11 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
             doc.viewer.showColumns(if (twoPages) 2 else 1)
             document?.let { previous ->
                 if (asTab && !previous.isOffice) park(previous)
-                else saveAndClose(eng, previous)
+                else if (!saveAndClose(eng, previous)) {
+                    eng.command { close(info.id, true) }
+                    images.close()
+                    return
+                }
             }
             // a file left in Reading Mode reopens in it, unless it was opened for a tool
             doc.readingMode = recent?.reading == true && pendingTool == null
@@ -490,12 +494,7 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
         closing = true
         viewModelScope.launch {
             try {
-                // changes the file's place can't take (known read-only, or found so now) are offered as a copy
-                if ((doc.info.dirty || doc.notWrittenBack) && (!doc.writable || !save(doc, quiet = true))) {
-                    readOnlyPrompt = doc
-                    return@launch
-                }
-                saveAndClose(eng, doc)
+                if (!saveAndClose(eng, doc)) return@launch
                 finishClose(doc)
                 refreshRecents()
             } finally {
@@ -528,7 +527,11 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
         }
     }
 
-    private suspend fun saveAndClose(eng: Engine, doc: OpenDocument) {
+    private suspend fun saveAndClose(eng: Engine, doc: OpenDocument): Boolean {
+        if (!save(doc, quiet = true)) {
+            readOnlyPrompt = doc
+            return false
+        }
         val reading = doc.readingMode
         val pending = doc.pendingPage
         // the spot at the screen's top-left and the zoom, to reopen there (as the reference does)
@@ -544,12 +547,12 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
                 }
             }
         }
-        save(doc)
         // Recent shows the size the file has now, not the size it had when opened
         withContext(Dispatchers.IO) {
             doc.source?.let { src -> files.size(src)?.let { size -> recents.update(src.toString()) { it.copy(size = size) } } }
         }
         closeQuietly(eng, doc)
+        return true
     }
 
     private suspend fun closeQuietly(eng: Engine, doc: OpenDocument) {
