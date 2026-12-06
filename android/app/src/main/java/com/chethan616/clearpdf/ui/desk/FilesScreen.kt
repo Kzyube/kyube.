@@ -55,6 +55,7 @@ import com.chethan616.clearpdf.ui.LucideIcons
 import com.chethan616.clearpdf.ui.glass.GlassCircle
 import com.chethan616.clearpdf.ui.glass.GlassDialog
 import com.chethan616.clearpdf.ui.glass.GlassIcon
+import com.chethan616.clearpdf.ui.glass.typingLayer
 import com.chethan616.clearpdf.ui.glass.GlassMenu
 import com.chethan616.clearpdf.ui.glass.GlassMenuItem
 import com.chethan616.clearpdf.ui.glass.GlassPill
@@ -317,7 +318,7 @@ private fun SearchCapsule(query: String, onQuery: (String) -> Unit, clean: Boole
             textStyle = ClearType.Body.copy(color = c.ink), cursorBrush = SolidColor(Candy.Tomato),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
             keyboardActions = KeyboardActions(onSearch = { onSearch() }),
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.weight(1f).typingLayer(),
             decorationBox = { inner -> Box { if (query.isEmpty()) Text(hint, style = ClearType.Body, color = if (clean) c.inkSoft else c.inkFaint); inner() } },
         )
         if (query.isNotEmpty()) {

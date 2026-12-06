@@ -1380,6 +1380,8 @@
     <string name="files_menu_folders">Папки</string>
     <string name="fill_pen_ink">Чернила как у ручки</string>
     <string name="fill_tab_photo">Фото</string>
+    <string name="settings_home_categories">Категории главного экрана</string>
+    <string name="settings_home_categories_body">Выберите, какие категории показывает главный экран и в каком порядке. Выключите все для более простого экрана без категорий.</string>
     <string name="home_category_move_up">Выше</string>
     <string name="home_category_move_down">Ниже</string>
     <string name="lock_app">Блокировка приложения</string>

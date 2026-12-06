@@ -1788,6 +1788,8 @@
     <string name="fill_pen_ink">Pen-like ink</string>
     <string name="fill_tab_photo">Photo</string>
     <string name="app_language_simplified_chinese" translatable="false">简体中文</string>
+    <string name="settings_home_categories">Home categories</string>
+    <string name="settings_home_categories_body">Choose which chips the home screen shows, and their order. Turn them all off for a simpler home with no chips.</string>
     <string name="home_category_move_up">Move up</string>
     <string name="home_category_move_down">Move down</string>
     <string name="lock_app">App lock</string>

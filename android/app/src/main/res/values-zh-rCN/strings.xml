@@ -1676,6 +1676,8 @@
     <string name="settings_your_name">称呼</string>
     <string name="settings_your_name_hint">显示在“今日”页的问候语上方</string>
     <string name="thoughts_audios">音频</string>
+    <string name="settings_home_categories">主屏幕分类</string>
+    <string name="settings_home_categories_body">选择主屏幕显示哪些分类及其顺序。全部关闭可获得没有分类标签的简洁主屏幕。</string>
     <string name="home_category_move_up">上移</string>
     <string name="home_category_move_down">下移</string>
     <string name="mindmap_style">样式</string>

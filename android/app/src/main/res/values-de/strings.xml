@@ -1757,6 +1757,8 @@
     <string name="files_menu_folders">Ordner</string>
     <string name="fill_pen_ink">Tinte wie ein Füller</string>
     <string name="fill_tab_photo">Foto</string>
+    <string name="settings_home_categories">Kategorien der Startseite</string>
+    <string name="settings_home_categories_body">Wähle, welche Chips die Startseite zeigt und in welcher Reihenfolge. Schalte alle aus für eine schlichtere Startseite ohne Chips.</string>
     <string name="home_category_move_up">Nach oben</string>
     <string name="home_category_move_down">Nach unten</string>
     <string name="lock_app">App-Sperre</string>

@@ -1423,6 +1423,8 @@
     <string name="files_menu_folders">المجلدات</string>
     <string name="fill_pen_ink">حبر يشبه القلم</string>
     <string name="fill_tab_photo">صورة</string>
+    <string name="settings_home_categories">فئات الشاشة الرئيسية</string>
+    <string name="settings_home_categories_body">اختر الفئات التي تظهر في الشاشة الرئيسية وترتيبها. أوقفها كلها لشاشة رئيسية أبسط بدون فئات.</string>
     <string name="home_category_move_up">نقل لأعلى</string>
     <string name="home_category_move_down">نقل لأسفل</string>
     <string name="lock_app">قفل التطبيق</string>

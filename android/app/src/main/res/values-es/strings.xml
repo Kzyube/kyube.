@@ -1766,6 +1766,8 @@
     <string name="files_menu_folders">Carpetas</string>
     <string name="fill_pen_ink">Tinta como de pluma</string>
     <string name="fill_tab_photo">Foto</string>
+    <string name="settings_home_categories">Categorías de inicio</string>
+    <string name="settings_home_categories_body">Elige qué chips muestra la pantalla de inicio y en qué orden. Desactívalos todos para un inicio más sencillo, sin chips.</string>
     <string name="home_category_move_up">Subir</string>
     <string name="home_category_move_down">Bajar</string>
     <string name="lock_app">Bloqueo de la app</string>

@@ -1343,6 +1343,8 @@
     <string name="files_menu_folders">Pastas</string>
     <string name="fill_pen_ink">Tinta tipo caneta</string>
     <string name="fill_tab_photo">Fotografia</string>
+    <string name="settings_home_categories">Categorias do início</string>
+    <string name="settings_home_categories_body">Escolha que chips o ecrã inicial mostra e a sua ordem. Desative-os todos para um início mais simples, sem chips.</string>
     <string name="home_category_move_up">Mover para cima</string>
     <string name="home_category_move_down">Mover para baixo</string>
     <string name="lock_app">Bloqueio da app</string>
