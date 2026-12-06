@@ -806,7 +806,6 @@ fun ScanScreen(vm: AppViewModel) {
     var naming by remember { mutableStateOf(false) }
     // the pages as they will be saved, by page, look and crop
     val previews = remember { HashMap<String, ImageBitmap>() }
-    LaunchedEffect(Unit) { if (pages.isEmpty()) vm.takeScanPhoto() }
     // a page just taken is the one shown
     var seen by remember { mutableStateOf(pages.size) }
     LaunchedEffect(pages.size) {
@@ -818,7 +817,6 @@ fun ScanScreen(vm: AppViewModel) {
         ScanCrop(pages[croppingAt], onDone = { pages[croppingAt] = pages[croppingAt].copy(corners = it); cropping = null }, onCancel = { cropping = null })
         return
     }
-    val addPageLabel = stringResource(R.string.tools_add_page)
     ToolScaffold(
         if (pages.isEmpty()) stringResource(R.string.common_tool_scan) else stringResource(R.string.tools_page_of, current.coerceAtMost(pages.lastIndex) + 1, pages.size),
         { vm.discardScan() },
@@ -880,8 +878,13 @@ fun ScanScreen(vm: AppViewModel) {
                     contentScale = ContentScale.Crop,
                 )
             }
-            com.chethan616.clearpdf.ui.glass.GlassCircle(onClick = { vm.takeScanPhoto() }, size = 48.dp, label = addPageLabel) {
-                com.chethan616.clearpdf.ui.glass.GlassIcon(LucideIcons.Plus, null, Modifier.size(24.dp))
+            com.chethan616.clearpdf.ui.glass.GlassCircle(onClick = { vm.takeScanPhoto() }, size = 48.dp, label = stringResource(R.string.viewer_image_from_camera)) {
+                com.chethan616.clearpdf.ui.glass.GlassIcon(LucideIcons.Camera, null, Modifier.size(24.dp))
+            }
+            com.chethan616.clearpdf.ui.glass.GlassCircle(
+                onClick = vm::pickScanPhotos, size = 48.dp, label = stringResource(R.string.viewer_image_from_photos),
+            ) {
+                com.chethan616.clearpdf.ui.glass.GlassIcon(LucideIcons.Images, null, Modifier.size(22.dp))
             }
         }
         // the looks, as the desk's filter chips

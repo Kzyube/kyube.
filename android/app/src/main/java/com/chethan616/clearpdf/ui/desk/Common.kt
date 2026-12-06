@@ -131,12 +131,13 @@ fun PaperThumb(vm: AppViewModel, path: String?, width: Dp, height: Dp, modifier:
         if (i != null) {
             Image(i, null, modifier = Modifier.size(width, height), contentScale = ContentScale.Crop)
         } else {
-            // a blank page: a few grey "lines" and a red PDF corner, drawn instead of an icon
+            // Placeholder lines while the first page is rendering.
             Column(Modifier.fillMaxWidth().padding(horizontal = width * 0.16f), verticalArrangement = Arrangement.spacedBy(height * 0.06f)) {
                 Box(Modifier.fillMaxWidth(0.62f).height(height * 0.05f).clip(CircleShape).background(Color(0xFF17141F).copy(alpha = 0.20f)))
                 repeat(4) { k -> Box(Modifier.fillMaxWidth(if (k == 3) 0.5f else 1f).height(height * 0.03f).clip(CircleShape).background(Color(0xFF17141F).copy(alpha = 0.09f))) }
             }
-            // the corner badge says what the file is (a workbook is not a PDF), in its kind's colour
+        }
+        if (name != null || i == null) {
             val (badge, badgeColor) = kindBadge(name ?: path?.takeIf { !it.startsWith("content:") })
             Box(Modifier.align(Alignment.BottomEnd).padding(width * 0.08f).clip(RoundedRectangle(4.dp)).background(badgeColor).padding(horizontal = 4.dp, vertical = 1.dp)) {
                 Text(badge, color = Color.White, fontSize = (width.value * 0.11f).coerceIn(7f, 13f).sp, style = ClearType.Eyebrow.copy(letterSpacing = 0.4.sp))
@@ -146,7 +147,7 @@ fun PaperThumb(vm: AppViewModel, path: String?, width: Dp, height: Dp, modifier:
 }
 
 /**
- * The badge a file without a picture wears: its own extension (XLSX, CSV, DOCX, PPT, TXT) on its
+ * The file-type badge: its own extension (XLSX, CSV, DOCX, PPT, TXT) on its
  * kind's colour, as the office suites colour them; PDF on tomato for a PDF or a name that says nothing.
  */
 internal fun kindBadge(name: String?): Pair<String, Color> {

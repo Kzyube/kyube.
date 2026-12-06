@@ -28,6 +28,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import org.json.JSONObject
 import android.app.Application
+import android.graphics.ImageDecoder
 import android.net.Uri
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -2257,7 +2258,7 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
             }
             scanPages.addAll(pages)
             scanRestoring = null
-            // back on the Scan screen with its pages (with none, it would open the camera itself)
+            // Reopen the scan once its saved pages have been restored.
             if (pages.isNotEmpty() && toolScreen == null) toolScreen = ToolScreen.Scan
         }
     }
@@ -2647,32 +2648,104 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
             }
             return
         }
+        val replaceAt = retakeIndex
+        retakeIndex = null
         if (!ok || !f.isFile || f.length() == 0L) {
-            viewModelScope.launch {
-                scanRestore?.join()
-                if (scanPages.isEmpty()) toolScreen = null
-            }
+            f.delete()
+            // The scan stays open so a page can still be added from Photos.
             return
         }
         viewModelScope.launch {
-            // the pages taken before Android closed the app come first
             scanRestore?.join()
-            val thumb = withContext(Dispatchers.IO) { scanThumb(f) } ?: return@launch
-            val page = ScanPage(f, thumb)
-            val r = retakeIndex
-            retakeIndex = null
-            if (r != null && r in scanPages.indices) scanPages[r] = page else scanPages.add(page)
-            if (scanName.isBlank()) scanName = "Scan " + java.text.SimpleDateFormat("yyyy-MM-dd HH.mm.ss", java.util.Locale.US).format(java.util.Date())
-            if (toolScreen != ToolScreen.Scan) toolScreen = ToolScreen.Scan
-            // the document's edges in the photo, shown on the page and moved in Crop; the whole
-            // photo is kept when none are found
-            // (the engine may still be starting when the app was closed and opened again)
-            val found = (engine ?: application.engine.await().getOrNull())?.let { eng -> runCatching { eng.tool("photo_find_document", mapOf("path" to f.absolutePath)) }.getOrNull() }
-                ?.takeIf { it.optBoolean("found") }?.optJSONArray("corners")?.takeIf { it.length() == 8 }
-                ?.let { a -> FloatArray(8) { a.optDouble(it).toFloat() } }
-            val at = scanPages.indexOfFirst { it.file == f }
-            if (found != null && at >= 0) scanPages[at] = scanPages[at].copy(corners = found, found = found)
+            appendScanPage(f, replaceAt)
         }
+    }
+
+    val scanGalleryRequests = Channel<Unit>(Channel.CONFLATED)
+
+    fun pickScanPhotos() {
+        scanGalleryRequests.trySend(Unit)
+    }
+
+    fun importScanPhotos(uris: List<Uri>) {
+        if (uris.isEmpty()) return
+        viewModelScope.launch {
+            busy = text(R.string.viewer_image_from_photos)
+            try {
+                scanRestore?.join()
+                for (uri in uris) {
+                    try {
+                        val photo = withContext(Dispatchers.IO) { readScanPhoto(uri) }
+                        appendScanPage(photo, null)
+                    } catch (e: kotlinx.coroutines.CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        tell(text(R.string.common_file_unreadable))
+                    }
+                }
+            } finally {
+                busy = null
+            }
+        }
+    }
+
+    /** Decode upright, limiting memory for large phone photos, then use the camera scan pipeline. */
+    private fun readScanPhoto(uri: Uri): File {
+        val app = getApplication<Application>()
+        val source = ImageDecoder.createSource(app.contentResolver, uri)
+        val bitmap = ImageDecoder.decodeBitmap(source) { decoder, info, _ ->
+            val longest = maxOf(info.size.width, info.size.height)
+            if (longest > 4096) {
+                val scale = 4096.0 / longest
+                decoder.setTargetSize(
+                    (info.size.width * scale).toInt().coerceAtLeast(1),
+                    (info.size.height * scale).toInt().coerceAtLeast(1),
+                )
+            }
+            decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+            decoder.isMutableRequired = true
+        }
+        try {
+            if (bitmap.hasAlpha()) {
+                android.graphics.Canvas(bitmap).drawColor(android.graphics.Color.WHITE, android.graphics.PorterDuff.Mode.DST_OVER)
+            }
+            val dir = File(app.cacheDir, "camera").apply { mkdirs() }
+            val file = File.createTempFile("gallery-", ".jpg", dir)
+            try {
+                file.outputStream().use {
+                    if (!bitmap.compress(android.graphics.Bitmap.CompressFormat.JPEG, 94, it)) {
+                        throw java.io.IOException("Could not encode scan page")
+                    }
+                }
+                return file
+            } catch (e: Exception) {
+                file.delete()
+                throw e
+            }
+        } finally {
+            bitmap.recycle()
+        }
+    }
+
+    private suspend fun appendScanPage(f: File, replaceAt: Int?) {
+        val thumb = withContext(Dispatchers.IO) { scanThumb(f) }
+        if (thumb == null) {
+            f.delete()
+            tell(text(R.string.common_file_unreadable))
+            return
+        }
+        val page = ScanPage(f, thumb)
+        if (replaceAt != null && replaceAt in scanPages.indices) scanPages[replaceAt] = page else scanPages.add(page)
+        if (scanName.isBlank()) scanName = "Scan " + java.text.SimpleDateFormat("yyyy-MM-dd HH.mm.ss", java.util.Locale.US).format(java.util.Date())
+        if (toolScreen != ToolScreen.Scan) toolScreen = ToolScreen.Scan
+        // the document's edges in the photo, shown on the page and moved in Crop; the whole
+        // photo is kept when none are found
+        // (the engine may still be starting when the app was closed and opened again)
+        val found = (engine ?: application.engine.await().getOrNull())?.let { eng -> runCatching { eng.tool("photo_find_document", mapOf("path" to f.absolutePath)) }.getOrNull() }
+            ?.takeIf { it.optBoolean("found") }?.optJSONArray("corners")?.takeIf { it.length() == 8 }
+            ?.let { a -> FloatArray(8) { a.optDouble(it).toFloat() } }
+        val at = scanPages.indexOfFirst { it.file == f }
+        if (found != null && at >= 0) scanPages[at] = scanPages[at].copy(corners = found, found = found)
     }
 
     private fun rotateForExif(f: File, bmp: android.graphics.Bitmap): android.graphics.Bitmap {
@@ -3546,10 +3619,15 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
     fun duplicateFile(row: com.chethan616.clearpdf.ui.home.FileRow) {
         viewModelScope.launch {
             val f = localFileOf(row) ?: return@launch tell(text(R.string.common_file_unreadable))
-            val copy = withContext(Dispatchers.IO) { File(getApplication<Application>().cacheDir, "dup-${System.nanoTime()}.pdf").also { f.copyTo(it, overwrite = true) } }
-            val base = row.name.removeSuffix(".pdf")
-            val uri = withContext(Dispatchers.IO) { files.saveToDownloads(copy, "$base copy.pdf").also { copy.delete() } }
-            tell(text(R.string.msg_duplicated, "$base copy.pdf"), text(R.string.common_open)) { open(uri) }
+            val name = DocumentTypes.duplicateName(row.name)
+            val uri = try {
+                withContext(Dispatchers.IO) { files.saveToDownloads(f, name, DocumentTypes.mimeOf(name)) }
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                return@launch tell(e.userMessage)
+            }
+            tell(text(R.string.msg_duplicated, name), text(R.string.common_open)) { open(uri) }
             scanLocal(force = true)
         }
     }

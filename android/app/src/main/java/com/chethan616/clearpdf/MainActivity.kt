@@ -65,7 +65,9 @@ class MainActivity : ComponentActivity() {
     private val pickMany = registerForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris -> vm.onFilesPicked(pickKind, uris) }
     private val pickOne = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> vm.onFilesPicked(pickKind, listOfNotNull(uri)) }
 
-    private val saveCopy = registerForActivityResult(ActivityResultContracts.CreateDocument("application/pdf")) { uri -> vm.copyTo(uri) }
+    private val saveCopy = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        vm.copyTo(result.data?.data.takeIf { result.resultCode == RESULT_OK })
+    }
     private val takePhoto = registerForActivityResult(ActivityResultContracts.TakePicture()) { ok -> vm.onScanPhoto(ok) }
     private val pickImage = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> vm.addImage(uri) }
     private val pickSignature = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri -> vm.importSignatureImage(uri) }
@@ -86,6 +88,10 @@ class MainActivity : ComponentActivity() {
             if (pendingNoteCamera) vm.onNoteCamera(false) else vm.onScanPhoto(false)
             vm.tell(getString(R.string.main_error_not_allowed))
         }
+    }
+
+    private val scanGallery = registerForActivityResult(ActivityResultContracts.PickMultipleVisualMedia()) { uris ->
+        vm.importScanPhotos(uris)
     }
 
     private fun requestPhoto(uri: Uri, note: Boolean) {
@@ -136,7 +142,15 @@ class MainActivity : ComponentActivity() {
         // a document another app opened was closed: back to that app, not Home (#47)
         lifecycleScope.launch { for (u in vm.leave) finish() }
         lifecycleScope.launch { for ((file, name) in vm.prints) print(file, name) }
-        lifecycleScope.launch { for (name in vm.saveCopyRequests) launchSafely { saveCopy.launch(name) } }
+        lifecycleScope.launch {
+            for (name in vm.saveCopyRequests) launchSafely {
+                saveCopy.launch(Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
+                    addCategory(Intent.CATEGORY_OPENABLE)
+                    type = DocumentTypes.mimeOf(name)
+                    putExtra(Intent.EXTRA_TITLE, name)
+                })
+            }
+        }
         lifecycleScope.launch {
             for (kind in vm.filePicks) {
                 pickKind = kind
@@ -159,6 +173,11 @@ class MainActivity : ComponentActivity() {
             }
         }
         lifecycleScope.launch { for (d in vm.imagePicks) launchSafely { pickImage.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) } }
+        lifecycleScope.launch {
+            for (request in vm.scanGalleryRequests) launchSafely {
+                scanGallery.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+            }
+        }
         lifecycleScope.launch { for (u in vm.photoPicks) launchSafely { pickPhotos.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) } }
         lifecycleScope.launch { for (u in vm.notePhotoPicks) launchSafely { pickNotePhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) } }
         lifecycleScope.launch { for (u in vm.audioPicks) launchSafely { pickAudio.launch("audio/*") } }

@@ -81,7 +81,7 @@ private const val PanelRows = 20
  * A long press starts selecting.
  */
 @Composable
-fun FilesScreen(vm: AppViewModel, onBrowse: () -> Unit) {
+fun FilesScreen(vm: AppViewModel, onBrowse: () -> Unit, acceptsBack: Boolean) {
     val c = clear
     val clean = vm.cleanAppearance
     var tab by rememberSaveable { mutableIntStateOf(0) }
@@ -112,8 +112,8 @@ fun FilesScreen(vm: AppViewModel, onBrowse: () -> Unit) {
         }
     }
     LaunchedEffect(tab) { if (tab == 2) vm.scanLocal() }
-    BackHandler(enabled = vm.selectedFiles.isNotEmpty()) { vm.selectedFiles.clear() }
-    BackHandler(enabled = vm.selectedFiles.isEmpty() && query.isNotEmpty()) { query = "" }
+    BackHandler(enabled = acceptsBack && vm.selectedFiles.isNotEmpty()) { vm.selectedFiles.clear() }
+    BackHandler(enabled = acceptsBack && vm.selectedFiles.isEmpty() && query.isNotEmpty()) { query = "" }
 
     val rows: List<FileRow> = when {
         query.isNotBlank() -> vm.searchFiles(query).sortedWith(compareBy<FileRow> { !it.name.lowercase().startsWith(query.trim().lowercase()) }.thenByDescending { it.date })

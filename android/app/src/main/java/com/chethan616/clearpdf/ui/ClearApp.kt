@@ -203,7 +203,9 @@ private fun Shell(vm: AppViewModel, onBrowse: () -> Unit, onPickSignatureImage: 
                         r == "welcome" -> Onboarding(vm)
                         r == "settings" -> SettingsScreen(vm)
                         r.startsWith("note:") -> NoteEditor(vm, r.removePrefix("note:"))
-                        r == HomeTab.Files.name -> FilesScreen(vm, onBrowse)
+                        r == HomeTab.Files.name -> FilesScreen(vm, onBrowse, acceptsBack = route == r && doc == null &&
+                            vm.toolScreen == null && vm.editingImage == null && vm.previewingMap == null &&
+                            vm.signaturePad == null && vm.editingPhoto == null)
                         r == HomeTab.Tools.name -> ToolsScreen(vm)
                         r == "page:Today" -> com.chethan616.clearpdf.ui.home.TodayScreen(vm)
                         r == "page:Thoughts" -> com.chethan616.clearpdf.ui.home.ThoughtsScreen(vm, desk)
